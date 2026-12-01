@@ -343,7 +343,24 @@ const credentials = [
     "project": "#arsenal",
     "skillsSource": "https://www.coursera.org/professional-certificates/google-it-support",
     "skillsScope": "program"
-  }
+  },
+{
+  "id": "credential-18",
+  "category": "cybersecurity",
+  "title": "Foundations of Cybersecurity",
+  "pdf": "./Certifications/Cybersecurity/Foundations_of_Cybersecurity.pdf",
+  "label": "Cybersecurity",
+  "provider": "Google · Coursera",
+  "skills": [
+    "Cybersecurity",
+    "Security Controls",
+    "Security Information and Event Management (SIEM)",
+    "Cyber Attacks"
+  ],
+  "project": "#arsenal",
+  "skillsSource": "https://www.coursera.org/learn/foundations-of-cybersecurity",
+  "skillsScope": "course"
+}
 ];
 
 function initCredentialGallery() {
@@ -421,7 +438,9 @@ function initCredentialGallery() {
         skills.replaceChildren(...credential.skills.map(skill => {
             const tag = document.createElement('span'); tag.textContent = skill; return tag;
         }));
-        document.getElementById('credentialProgram').onclick = () => window[credential.info]();
+        const program = document.getElementById('credentialProgram');
+        program.hidden = !credential.info;
+        program.onclick = credential.info ? () => window[credential.info]() : null;
         const related = document.getElementById('credentialRelated');
         related.href = credential.project;
         related.textContent = credential.category === 'itsupport' ? 'Explore the technical toolkit ↗' : 'See related projects ↗';
