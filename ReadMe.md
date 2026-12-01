@@ -1,26 +1,39 @@
 # Jordan Alexis — Portfolio
 
-A personal portfolio showcasing my work in full-stack development, data analytics, and multimedia. Built with HTML, CSS, and vanilla JavaScript.
+A personal portfolio focused on software development, data analytics, and gaming. Built with HTML, CSS, and vanilla JavaScript, with an interactive start screen and hands-on experiments.
 
 [View the portfolio](https://jordan721.github.io/Jordan_Alexis/)
 
 ## Current design and features
 
-- **Creative studio design:** oversized typography, a portrait collage, hand-drawn details, illustrated project covers, and solid backgrounds.
-- **Responsive navigation:** sticky header, sliding link highlight, active-section tracking, and an animated mobile menu.
+- **Technology-focused design:** Chakra Petch headings, Space Grotesk body text, IBM Plex Mono interface labels, and theme-aware lime, blue, and orange accents.
+- **Start screen:** choose builds, data, or play; skip the introduction or reopen it from the floating controls. Direct section links bypass the start screen.
+- **Responsive navigation:** sticky header, active-section tracking, a mobile menu, and a **Lab** link. A searchable navigator opens with **Ctrl/Cmd+K** or the floating Navigate button.
 - **Light and dark themes:** animated sun/moon toggle, saved preference, and a circular reveal in browsers supporting View Transitions. Other browsers use a color transition; reduced-motion preferences are respected.
-- **Selected projects:** four featured projects with links to live work, plus five more available through the expand/collapse control.
+- **Selected projects:** four featured projects with live demos and source links, additional projects through an expand/collapse control, and Development, Data & analytics, and Gaming filters.
+- **Hero analytics demo:** switch between Sessions and Retention to explore an illustrative chart.
 - **Interactive toolkit:** search skills, filter by discipline, and pin up to five skills to a personal workbench. Includes clear/reset controls and keyboard-accessible buttons.
 - **About and experience:** profile cards, side-by-side chapter cards for roles and milestones, expandable role details, year/type filters with reset and result counts, and animated experience counters.
-- **Education and credentials:** education cards, resume selection, and a searchable 17-credential gallery with category filters, completed professional certificate highlights, PDF previews/downloads, existing provider badge links, program details, and certificate-specific top-skill highlights sourced from provider curricula.
+- **Education and credentials:** education cards, a four-version resume chooser, and a searchable credential gallery with category filters, completed professional certificate highlights, PDF previews/downloads, provider badge links, program details, and certificate-specific top-skill highlights sourced from provider curricula. Resume, credential, and course dialogs share polished window styling and accessible close controls.
 - **GitHub activity:** recent repositories, commits, profile statistics, and a contribution chart.
-- **Readability:** improved dark-mode contrast and stable toolkit cards without the 3D tilt effect.
+- **Interactive Lab:** located after GitHub Activity, with a data playground and debugging challenge, followed by the reaction game.
+- **Readability:** theme-aware text and card surfaces, larger interface labels, visible keyboard focus, and contrast fixes for the About cards and Contact section.
+
+## Interactive Lab
+
+- **Data playground:** switch between fictional weekday and weekend gaming datasets, filter by genre, compare player counts or average session lengths, and inspect the underlying records. Summary cards show total players and a player-weighted average session length. Reset restores the initial view. All data and insights are illustrative.
+- **Debugging challenge:** three JavaScript puzzles covering string coercion, array boundaries, and missing return values. Visitors can check answers, retry, or reveal explanations. A puzzle counts as solved once; revealed answers do not earn a point. Scores last for the current page session.
+- **Reaction challenge:** start a round, wait for the target to change color, and click, tap, or use Enter/Space. Early inputs receive feedback, results show milliseconds and a session best, and switching away cancels the active round.
+
+Page order: **Work → About → Experience → Toolkit → Education → Activity → Interactive Lab → Reaction Challenge → Contact**.
 
 ## Expansion controls and scrollbars
 
 - Inline project, skill, journey, and case-study controls share chevrons, clear expanded labels, visible focus, and counts where relevant.
 - Collapsing content preserves the control’s position; toolkit search reveals matching skills and restores prior expansion choices when cleared.
-- Native scrollbars use square, pixel-inspired styling with light and dark theme colors. Browsers without WebKit scrollbar styling use standard theme colors.
+- Native scrollbars use rounded thumbs with theme-aware track, thumb, and hover colors. Browser support determines how much styling is applied; scrolling remains native.
+- Motion includes staggered start-screen entrances, one-time scroll reveals, project hover effects, dialog entrances, and reaction-target feedback.
+- The floating **Motion on/off** button saves the visitor’s preference. System reduced-motion settings override it and disable decorative motion.
 - Course modules support Enter and Space; reduced-motion settings disable disclosure animation and smooth anchor scrolling.
 
 ## Run locally
@@ -38,9 +51,15 @@ Jordan_Alexis/
 │   ├── css/
 │   │   ├── modals.css          # Resume and certification dialog layouts
 │   │   ├── studio.css          # Base layout, sections, themes, responsive styles
-│   │   ├── creative.css        # Collage design and project illustrations
 │   │   ├── motion-toolkit.css  # Theme/nav animation, toolkit, contrast fixes
-│   │   └── credentials.css     # Credential gallery and PDF detail viewer
+│   │   ├── credentials.css     # Credential gallery and PDF detail viewer
+│   │   ├── journey.css         # Experience and About cards
+│   │   ├── disclosures.css     # Shared expansion controls
+│   │   ├── technology.css      # Technology layout and analytics/reaction UI
+│   │   ├── interface.css       # Current design, start screen, navigation
+│   │   ├── dialogs.css         # Resume, credential, and course window styling
+│   │   ├── interface-motion.css # Scrollbars and interface animations
+│   │   └── playground.css      # Data playground and debugging layouts
 │   └── js/
 │       ├── main.js             # Section initialization, filters, counters
 │       ├── modals.js           # Accessible dialogs and nested program details
@@ -48,7 +67,11 @@ Jordan_Alexis/
 │       ├── interactions.js     # Shared scrolling and back-to-top behavior
 │       ├── activity.js         # GitHub activity
 │       ├── navigation-theme.js # Menu, themes, project expansion
-│       └── motion-toolkit.js   # Navigation highlight and skill playground
+│       ├── motion-toolkit.js   # Navigation highlight and skill playground
+│       ├── tech-lab.js         # Hero chart, project filters, reaction challenge
+│       ├── interface.js        # Start screen, searchable navigator, scroll progress
+│       ├── interface-motion.js # Scroll reveals and saved motion preference
+│       └── playground.js       # Sample datasets, summaries, debugging puzzles
 ├── main.css                   # Main entry point importing organized styles
 ├── script.js                  # Pointer to the scripts in assets/js/
 ├── Me.png
@@ -60,7 +83,7 @@ Jordan_Alexis/
 └── ReadMe.md
 ```
 
-The tree lists the active CSS and JavaScript files. Earlier stylesheets and `effects.js` remain in `assets/` as inactive source.
+The tree lists the active CSS and JavaScript files. Earlier stylesheets, including `creative.css` and `creative-tech.css`, and `effects.js` remain in `assets/` as inactive source.
 
 Skill sources and selection notes are documented in [docs/CREDENTIAL-SOURCES.md](docs/CREDENTIAL-SOURCES.md).
 
@@ -70,7 +93,17 @@ Update portfolio content and links in `index.html`. The page links to `main.css`
 
 JavaScript files load as ordered classic scripts so existing inline button handlers continue to work. Preserve their order in `index.html` when reorganizing code. See [SOURCE-STRUCTURE.md](SOURCE-STRUCTURE.md) for the file responsibilities.
 
+Edit sample game data and debugging puzzles in `assets/js/playground.js`. Theme and motion preferences are saved locally in the browser; no account or backend is required for the interactive features.
+
 ## Recent updates
+
+### December 1, 2026
+
+- Redesigned the portfolio around development, data, and gaming with new fonts and an interactive start screen.
+- Added the searchable navigator, project category filters, hero analytics demo, and floating interface controls.
+- Added the data playground, three debugging puzzles, and reaction challenge; grouped the interactive sections after Activity and added Lab to the navigation.
+- Restyled resume selection and credential/course dialogs, scrollbars, and interface animations.
+- Added a saved motion toggle and corrected light/dark contrast issues in About, Toolkit, and Contact.
 
 ### November 7, 2026
 
@@ -134,4 +167,4 @@ Certificate folder system with carousel, responsive year filtering, folder hover
 - [GitHub](https://github.com/Jordan721)
 - [Linktree](https://linktr.ee/Jordan_Alexis_)
 
-Last updated: November 7, 2026
+Last updated: December 1, 2026

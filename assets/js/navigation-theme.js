@@ -9,8 +9,8 @@ function toggleProjects() {
     });
 }
 function initTheme() {
-    let theme = 'light';
-    try { theme = localStorage.getItem('studio-theme') || 'light'; } catch (_) {}
+    let theme = 'dark';
+    try { theme = localStorage.getItem('technology-theme') || 'dark'; } catch (_) {}
     applyTheme(theme === 'dark' ? 'dark' : 'light');
 }
 function applyTheme(theme) {
@@ -34,7 +34,7 @@ function toggleTheme(event) {
     root.style.setProperty('--theme-radius', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
     const update = () => {
         applyTheme(next);
-        try { localStorage.setItem('studio-theme', next); } catch (_) {}
+        try { localStorage.setItem('technology-theme', next); } catch (_) {}
     };
     if (document.startViewTransition && !reduced) {
         themeSwitching = true;

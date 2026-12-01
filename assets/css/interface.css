@@ -1,0 +1,1107 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root,
+[data-theme="dark"] {
+    --paper: #0c0c0e;
+    --surface: #161619;
+    --ink: #eeeae1;
+    --muted: #c2c0bc;
+    --line: #4b4b50;
+    --lime: #b8fa43;
+    --purple: #8ea3ff;
+    --orange: #ff704a;
+    --color-primary: #b8fa43;
+    --color-primary-dark: #99db27;
+    --color-primary-light: #d0ff80;
+    --color-secondary: #8ea3ff;
+    --color-accent: #ff704a;
+    --color-success: #b8fa43;
+    --font-primary: 'Space Grotesk', sans-serif;
+    --font-code: 'IBM Plex Mono', monospace;
+}
+
+[data-theme="light"] {
+    --paper: #eeece6;
+    --surface: #faf9f5;
+    --ink: #171719;
+    --muted: #595958;
+    --line: #c7c6c0;
+    --lime: #365c00;
+    --purple: #334ab0;
+    --orange: #b73918;
+    --color-primary: #365c00;
+    --color-secondary: #334ab0;
+    --color-accent: #b73918;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--paper);
+    padding-bottom: 80px;
+}
+
+h1,
+h2,
+h3,
+h4,
+.wordmark,
+.footer-wordmark {
+    font-family: 'Chakra Petch', sans-serif;
+}
+
+.interface-modal-open {
+    overflow: hidden;
+}
+
+dialog:not([open]) {
+    display: none;
+}
+
+.launch-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 30px 5vw;
+    border: 0;
+    color: #eeeae1;
+    background: #0c0c0e;
+    overflow: auto;
+    z-index: 4000;
+}
+
+.launch-screen[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.launch-screen::before {
+    content: '';
+    position: absolute;
+    width: 55vw;
+    height: 55vw;
+    max-width: 850px;
+    max-height: 850px;
+    right: -12vw;
+    top: -15vw;
+    border: 1px solid #b8fa4322;
+    border-radius: 50%;
+    box-shadow: 0 0 0 70px #b8fa4305, 0 0 0 140px #b8fa4305, 0 0 0 210px #b8fa4304;
+    pointer-events: none;
+}
+
+.launch-screen::backdrop {
+    background: #0c0c0e;
+}
+
+.launch-top,
+.launch-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font: 12px var(--font-code);
+    position: relative;
+}
+
+.launch-top {
+    border-bottom: 1px solid #353539;
+    padding-bottom: 22px;
+}
+
+.launch-brand {
+    font: 700 22px 'Chakra Petch', sans-serif;
+    color: #b8fa43;
+}
+
+.launch-top>span,
+.launch-bottom {
+    color: #aaa8a5;
+}
+
+.launch-skip {
+    color: #eeeae1;
+    background: none;
+    border: 1px solid #515154;
+    padding: 10px 14px;
+    font: 12px var(--font-code);
+}
+
+.launch-center {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 0;
+    position: relative;
+}
+
+.interface-label {
+    color: var(--lime);
+    font: 12px var(--font-code);
+    letter-spacing: .13em;
+}
+
+.launch-center .interface-label {
+    color: #b8fa43;
+    margin-bottom: 18px;
+}
+
+.launch-center h2 {
+    font: 700 clamp(54px, 8.5vw, 122px)/.94 'Chakra Petch', sans-serif;
+    letter-spacing: -.055em;
+    margin: 0 0 22px;
+}
+
+.launch-center h2 span {
+    color: #b8fa43;
+}
+
+#launchDescription {
+    color: #aaa8a5;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.launch-paths {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.launch-paths button {
+    position: relative;
+    background: #161619;
+    color: #eeeae1;
+    border: 1px solid #353539;
+    text-align: left;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transition: background .2s, transform .2s;
+}
+
+.launch-paths button:hover,
+.launch-paths button:focus-visible {
+    background: #20251a;
+    border-color: #b8fa43;
+    transform: translateY(-4px);
+}
+
+.launch-paths button:nth-child(2):hover {
+    background: #1c2033;
+    border-color: #8ea3ff;
+}
+
+.launch-paths button:nth-child(3):hover {
+    background: #2b1c18;
+    border-color: #ff704a;
+}
+
+.launch-paths .path-icon {
+    font: 500 26px var(--font-code);
+    color: #b8fa43;
+    margin-bottom: 6px;
+}
+
+.launch-paths button:nth-child(2) .path-icon {
+    color: #8ea3ff;
+}
+
+.launch-paths button:nth-child(3) .path-icon {
+    color: #ff704a;
+}
+
+.launch-paths strong {
+    font-size: 18px;
+}
+
+.launch-paths button>span:last-child {
+    color: #aaa8a5;
+    font-size: 14px;
+}
+
+.launch-enter {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 15px 20px;
+    background: #b8fa43;
+    color: #0c0c0e;
+    font-weight: 600;
+}
+
+kbd {
+    font: 11px var(--font-code);
+    border: 1px solid currentColor;
+    padding: 4px 6px;
+    opacity: .7;
+    border-radius: 2px;
+}
+
+.launch-bottom {
+    padding-top: 20px;
+    border-top: 1px solid #353539;
+}
+
+.site-header {
+    padding-block: 16px;
+    background: var(--paper);
+}
+
+.wordmark {
+    text-transform: uppercase;
+    font-size: 25px;
+    letter-spacing: -1.5px;
+}
+
+.wordmark span {
+    color: var(--lime);
+}
+
+.primary-nav a {
+    font: 12px var(--font-code);
+    text-transform: uppercase;
+    border-radius: 0 !important;
+}
+
+.theme-button,
+.menu-button {
+    border-radius: 0;
+}
+
+.tech-hero {
+    max-width: none;
+    padding-top: 32px;
+    background: none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 90px 90px;
+    position: relative;
+    isolation: isolate;
+}
+
+.tech-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--paper) 30%, color-mix(in srgb, var(--paper) 88%, transparent));
+    z-index: -1;
+}
+
+.hero-circuit,
+.hero-coordinate {
+    display: none;
+}
+
+.hero-kicker {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.hero-kicker::before {
+    width: 20px;
+    height: 2px;
+    background: var(--orange);
+}
+
+.tech-intro {
+    max-width: 1440px;
+    margin: auto;
+    grid-template-columns: 1.15fr 1fr;
+    padding-top: 45px;
+    padding-bottom: 60px;
+    gap: 40px;
+}
+
+.tech-copy>.interface-label {
+    border: 0;
+    padding: 0;
+    margin: 0 0 18px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.tech-copy h1 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: clamp(58px, 7.8vw, 116px);
+    font-weight: 700;
+    line-height: .91;
+    letter-spacing: -.055em;
+}
+
+.tech-copy h1 span {
+    color: var(--lime);
+    font-size: .69em;
+    white-space: nowrap;
+}
+
+.tech-copy>p {
+    max-width: 510px;
+    line-height: 1.7;
+}
+
+.tech-specialties {
+    gap: 0;
+    margin-top: 30px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+}
+
+.tech-specialties span {
+    padding-right: 20px;
+    font: 12px var(--font-code);
+    color: var(--muted);
+}
+
+.solid-button {
+    background: var(--lime);
+    color: var(--paper);
+    border-radius: 0;
+    padding: 15px 20px;
+    font-family: var(--font-code);
+    font-size: 13px;
+}
+
+.text-button {
+    font-family: var(--font-code);
+    font-size: 13px;
+}
+
+.signal-panel {
+    border-radius: 0;
+    padding: 25px;
+    border-top: 5px solid var(--purple);
+    box-shadow: 12px 12px 0 var(--paper), 13px 13px 0 var(--line);
+    position: relative;
+}
+
+.signal-panel::before {
+    content: 'ANALYTICS / SANDBOX';
+    display: block;
+    color: var(--purple);
+    font: 11px var(--font-code);
+    margin-bottom: 22px;
+    letter-spacing: .12em;
+}
+
+.signal-heading h2 {
+    font: 600 26px/1.15 'Chakra Petch', sans-serif;
+}
+
+.chart-controls button,
+.filter-button {
+    border-radius: 0;
+    font: 12px var(--font-code);
+}
+
+.signal-bar {
+    background: var(--lime);
+    border-radius: 0;
+}
+
+.signal-bar:nth-child(3n) {
+    background: var(--purple);
+    opacity: 1;
+}
+
+.signal-bars {
+    gap: 12px;
+}
+
+.signal-summary {
+    font-size: 14px;
+}
+
+.tech-bottom {
+    padding-block: 18px;
+}
+
+.discipline-banner {
+    background: var(--lime);
+    color: var(--paper);
+    border: 0;
+    font-size: 13px;
+    gap: 35px;
+    padding: 18px;
+}
+
+.discipline-banner b {
+    color: var(--paper);
+}
+
+.section {
+    padding-block: 75px;
+}
+
+.section-title {
+    font-family: 'Chakra Petch', sans-serif;
+    text-transform: uppercase;
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 600;
+    line-height: 1;
+}
+
+.section-title em {
+    color: var(--purple);
+}
+
+.section-number {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.section-number::before {
+    content: '[ ';
+    color: var(--orange);
+}
+
+.section-number::after {
+    content: ' ]';
+    color: var(--orange);
+}
+
+.section-header {
+    border-left: 3px solid var(--orange);
+    padding-left: 20px;
+}
+
+.featured-projects {
+    gap: 20px;
+}
+
+.featured-projects>.project-card {
+    border-radius: 0;
+    padding: 0 0 22px;
+    gap: 20px;
+    border: 1px solid var(--line);
+}
+
+.featured-projects .project-card-top,
+.featured-projects .project-content,
+.featured-projects .project-actions {
+    margin-inline: 24px;
+}
+
+.featured-projects .project-cover {
+    border-radius: 0;
+    min-height: 260px;
+}
+
+.project-cover strong {
+    font-family: 'Chakra Petch', sans-serif;
+    text-transform: uppercase;
+}
+
+.project-content h3 {
+    font-size: 28px;
+}
+
+.project-tags span {
+    border-radius: 0;
+    font: 12px var(--font-code);
+}
+
+.cover-games {
+    background-color: #202219;
+    color: #c5ff7b;
+}
+
+.cover-motion {
+    background-color: #191e30;
+    color: #a4b3ff;
+}
+
+.cover-pipeline {
+    background-color: #2c1d19;
+    color: #ffac88;
+}
+
+.cover-data {
+    background-color: #19232a;
+    color: #9ddaff;
+}
+
+.project-actions a {
+    font-family: var(--font-code);
+    font-size: 12px;
+    color: var(--lime);
+}
+
+.project-cover .cover-stamp,
+.pipeline-stamp,
+.motion-label {
+    font-family: var(--font-code);
+    border-radius: 0;
+}
+
+.arcade-layout {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 40px;
+    gap: 40px;
+}
+
+.arcade-console {
+    border-radius: 0;
+    background: var(--paper);
+    border: 1px solid var(--orange);
+    box-shadow: 7px 7px 0 var(--orange);
+}
+
+.arcade-console .panel-top {
+    color: var(--orange);
+}
+
+.reaction-target {
+    border-radius: 0;
+    border-style: dashed;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 22px;
+}
+
+.reaction-target[data-state="ready"] {
+    background: #b8fa43;
+}
+
+.about-flow-section,
+.toolkit-card,
+.education-card,
+.activity-card,
+.contact-content,
+#experience .split-entry {
+    border-radius: 0;
+}
+
+.about-flow-section {
+    border-top: 3px solid var(--purple);
+}
+
+.about-section .story-cards {
+    gap: 24px;
+    background: none;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+.about-section .story-cards>.about-flow-section {
+    --card-accent: var(--color-primary);
+    margin: 0;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--card-accent);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px #0000000a;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.about-section .story-cards>.about-flow-section:nth-child(2) {
+    --card-accent: var(--color-secondary);
+}
+
+.about-section .story-cards>.about-flow-section:nth-child(3) {
+    --card-accent: var(--color-accent);
+}
+
+.about-section .story-cards>.about-flow-section:hover,
+.about-section .story-cards>.about-flow-section:focus-within {
+    border-color: var(--card-accent);
+    box-shadow: 0 12px 28px #00000014;
+}
+
+.about-section .about-flow-header>i {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    color: var(--card-accent);
+    background: color-mix(in srgb, var(--card-accent) 10%, var(--surface));
+}
+
+.about-section .about-flow-section,
+.about-section .about-flow-section:first-child {
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.about-section .about-flow-header h3,
+.about-section .work-process strong {
+    color: var(--ink);
+}
+
+.about-section .about-flow-section p,
+.about-section .about-flow-section:first-child p,
+.about-section .work-process span {
+    color: var(--muted);
+}
+
+.about-section .story-link {
+    color: var(--color-primary);
+    font-size: 14px;
+}
+
+.toolkit-card {
+    border-top: 3px solid var(--lime);
+}
+
+.education-card {
+    border-left: 3px solid var(--purple);
+}
+
+#contact {
+    border-radius: 0;
+    border-top: 5px solid var(--orange);
+    background: var(--surface);
+}
+
+.contact-btn,
+.education-card button,
+.projects-toggle-btn,
+.view-all-link {
+    border-radius: 0;
+}
+
+.footer-wordmark {
+    font-family: 'Chakra Petch', sans-serif;
+    text-transform: uppercase;
+    font-size: 38px;
+}
+
+.interface-dock {
+    position: fixed;
+    z-index: 120;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1px solid var(--muted);
+    background: var(--paper);
+    box-shadow: 0 8px 35px #0006;
+    max-width: calc(100% - 24px);
+}
+
+.interface-dock button {
+    background: none;
+    font: 12px var(--font-code);
+    padding: 14px 16px;
+    border-right: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+.interface-dock button:hover {
+    color: var(--lime);
+    background: var(--surface);
+}
+
+.interface-dock kbd {
+    margin-left: 8px;
+}
+
+#readingProgress {
+    color: var(--lime);
+    padding: 0 16px;
+    font: 12px var(--font-code);
+    min-width: 64px;
+}
+
+.command-menu {
+    position: fixed;
+    top: 15vh;
+    margin: 0 auto;
+    width: min(580px, calc(100% - 32px));
+    max-height: 75vh;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--muted);
+    padding: 22px;
+    overflow: auto;
+}
+
+.command-menu::backdrop {
+    background: #000b;
+    backdrop-filter: blur(7px);
+}
+
+.command-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.command-heading h2 {
+    font-size: 28px;
+}
+
+.command-heading button {
+    background: none;
+    border: 1px solid var(--line);
+    font: 12px var(--font-code);
+    padding: 6px 8px;
+}
+
+#commandSearch {
+    width: 100%;
+    padding: 14px;
+    font: 16px var(--font-primary);
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    margin-bottom: 14px;
+}
+
+#commandSearch:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 2px;
+}
+
+#commandResults a {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 16px;
+}
+
+#commandResults a:hover {
+    background: var(--paper);
+    color: var(--lime);
+}
+
+#commandResults a span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.command-footer {
+    font: 11px/1.8 var(--font-code);
+    color: var(--muted);
+    margin-top: 18px;
+}
+
+#commandEmpty {
+    padding: 18px 0;
+    color: var(--muted);
+}
+
+/* Keep text tied to its actual surface across both themes and older components. */
+#contact {
+    color: var(--ink);
+}
+
+[data-theme="dark"] #contact .section-number {
+    color: var(--muted);
+    box-shadow: none;
+}
+
+.toolkit-card:nth-child(2) .toolkit-card-count {
+    color: var(--muted);
+    border-color: var(--line);
+}
+
+.skill-sticker[aria-pressed="true"],
+.toolkit-card:nth-child(2) .skill-sticker[aria-pressed="true"],
+.toolkit-filters button[aria-pressed="true"] {
+    color: var(--paper);
+    background: var(--purple);
+    border-color: var(--purple);
+}
+
+.cover-kanban i {
+    background: #f2e8df;
+    color: #3d261b;
+    font-size: 12px;
+}
+
+.cover-data .data-flow span {
+    background: #14232d;
+    color: #c0e8ff;
+    border-color: #7396aa;
+}
+
+.primary-nav a.is-highlighted,
+[data-theme="dark"] .primary-nav a.is-highlighted {
+    color: var(--ink);
+}
+
+.hero-kicker,
+.tech-copy>.interface-label,
+.tech-specialties span,
+.primary-nav a,
+.section-number,
+.panel-top,
+.panel-footer,
+.signal-heading .tech-label,
+.tech-bottom,
+.signal-panel::before,
+.project-type,
+.project-tags span,
+.project-actions a,
+.chart-controls button,
+.filter-button,
+.interface-dock button,
+#readingProgress,
+.toolkit-card-count,
+.toolkit-filters button,
+.skill-sticker,
+.toolkit-card:nth-child(2) .skill-sticker,
+.toolkit-card details summary,
+.toolkit-search,
+.resume-note {
+    font-size: 14px;
+}
+
+.signal-bar span,
+.signal-bar small {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.signal-bars {
+    padding-top: 45px;
+}
+
+.tech-bottom,
+.panel-top,
+.panel-footer {
+    flex-wrap: wrap;
+    line-height: 1.6;
+}
+
+.signal-heading {
+    flex-wrap: wrap;
+}
+
+.launch-top,
+.launch-bottom,
+.launch-skip,
+.launch-center .interface-label,
+.command-footer,
+.command-heading button {
+    font-size: 13px;
+}
+
+.launch-top>span,
+.launch-bottom,
+#launchDescription,
+.launch-paths button>span:last-child {
+    color: #c2c0bc;
+}
+
+kbd {
+    opacity: 1;
+}
+
+.credential-eyebrow,
+.credential-heading>p,
+.credential-feature-copy>span:not(.credential-eyebrow),
+.credential-filters>button,
+.credential-provider,
+.credential-card-meta,
+.credential-card-action,
+.credential-detail-heading>p,
+.credential-preview>p,
+.credential-primary,
+.credential-secondary,
+.credential-skill-section>p,
+.credential-skill-tags span,
+.credential-related,
+.credential-back {
+    font-size: 14px;
+}
+
+.credential-card>strong,
+.credential-detail-info h3 {
+    font-size: 16px;
+}
+
+.credential-filters>button>span {
+    font-size: 12px;
+    opacity: 1;
+}
+
+.launch-paths button:focus-visible,
+.launch-skip:focus-visible,
+.launch-enter:focus-visible {
+    outline-color: #b8fa43;
+}
+
+@media(max-width:1000px) {
+    .tech-intro {
+        gap: 30px;
+    }
+
+    .tech-copy h1 {
+        font-size: clamp(58px, 8vw, 90px);
+    }
+}
+
+@media(max-width:850px) {
+    .tech-intro {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .tech-copy h1 {
+        font-size: clamp(60px, 12vw, 105px);
+    }
+
+    .signal-panel {
+        max-width: none;
+    }
+
+    .launch-top>span {
+        display: none;
+    }
+
+    .launch-center h2 {
+        font-size: clamp(58px, 11vw, 95px);
+    }
+
+    .arcade-layout {
+        padding: 24px;
+    }
+}
+
+@media(max-width:600px) {
+    .launch-screen {
+        padding: 20px;
+    }
+
+    .launch-center {
+        padding: 30px 0;
+    }
+
+    .launch-paths {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin: 22px 0;
+    }
+
+    .launch-paths button {
+        padding: 13px 16px;
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        gap: 4px 14px;
+    }
+
+    .launch-paths .path-icon {
+        grid-row: 1/3;
+        align-self: center;
+        margin: 0;
+        font-size: 22px;
+    }
+
+    .launch-paths strong {
+        font-size: 16px;
+    }
+
+    .launch-paths button>span:last-child {
+        font-size: 13px;
+    }
+
+    .launch-bottom {
+        font-size: 10px;
+    }
+
+    .launch-bottom>span:nth-child(2) {
+        display: none;
+    }
+
+    .launch-center h2 {
+        font-size: clamp(47px, 12vw, 72px);
+    }
+
+    .launch-enter {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .interface-dock button {
+        padding: 13px 12px;
+        font-size: 11px;
+    }
+
+    .interface-dock kbd {
+        display: none;
+    }
+
+    #readingProgress {
+        font-size: 11px;
+        padding: 0 12px;
+        min-width: 50px;
+    }
+
+    .tech-copy h1 {
+        font-size: clamp(52px, 13vw, 78px);
+    }
+
+    .tech-specialties span {
+        padding-right: 14px;
+        font-size: 11px;
+    }
+
+    .tech-bottom {
+        font-size: 10px;
+    }
+
+    .signal-panel {
+        padding: 18px;
+        box-shadow: 5px 5px 0 var(--paper), 6px 6px 0 var(--line);
+    }
+
+    .section-header {
+        padding-left: 14px;
+    }
+
+    .arcade-layout {
+        padding: 22px 16px;
+    }
+
+    .arcade-console {
+        box-shadow: 4px 4px 0 var(--orange);
+    }
+
+    .command-footer {
+        font-size: 10px;
+    }
+}
+
+@media(max-width:600px) {
+
+    .interface-dock button,
+    #readingProgress,
+    .tech-specialties span {
+        font-size: 14px;
+    }
+
+    .tech-bottom,
+    .launch-bottom,
+    .command-footer {
+        font-size: 12px;
+    }
+
+    .signal-bar:nth-child(odd)>span {
+        display: none;
+    }
+
+    .signal-bars {
+        gap: 6px;
+    }
+
+    .signal-bar span,
+    .signal-bar small {
+        font-size: 12px;
+    }
+}

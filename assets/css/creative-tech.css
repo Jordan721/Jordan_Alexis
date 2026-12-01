@@ -1,0 +1,510 @@
+/* An experimental computing studio: orbital geometry, luminous edges, modular layouts. */
+body {
+    background-image: radial-gradient(ellipse at 0 15%, #6138c00d, transparent 45%), radial-gradient(ellipse at 100% 65%, #00b7b40a, transparent 45%);
+}
+
+.site-header {
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+}
+
+.wordmark {
+    font-size: 24px;
+    letter-spacing: -1.5px;
+}
+
+.wordmark::before {
+    content: '[ ';
+    color: var(--purple);
+    font-weight: 400;
+}
+
+.wordmark::after {
+    content: ' ]';
+    color: var(--purple);
+    font-weight: 400;
+}
+
+.tech-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: 48px;
+}
+
+.tech-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    opacity: .3;
+    background-image: radial-gradient(var(--muted) .6px, transparent .6px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(90deg, transparent, black);
+}
+
+.hero-circuit {
+    position: absolute;
+    width: 850px;
+    right: -170px;
+    top: -70px;
+    opacity: .19;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-circuit svg {
+    width: 100%;
+    animation: orbital-drift 16s ease-in-out infinite alternate;
+}
+
+.hero-coordinate {
+    margin-top: 12px;
+    color: var(--muted);
+    font: 11px var(--font-code);
+    letter-spacing: .1em;
+}
+
+.hero-kicker {
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.hero-kicker::before {
+    width: 8px;
+    height: 8px;
+    background: var(--lime);
+    box-shadow: 0 0 16px #65e8db66;
+}
+
+.tech-intro {
+    padding-top: 48px;
+    padding-bottom: 90px;
+    gap: 48px;
+}
+
+.tech-copy h1 {
+    font-size: clamp(52px, 6.2vw, 90px);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -.07em;
+}
+
+.tech-copy h1 span {
+    color: var(--lime);
+    background: linear-gradient(100deg, var(--lime) 10%, var(--purple) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tech-copy>p {
+    border-left: 2px solid var(--purple);
+    padding-left: 20px;
+}
+
+.tech-specialties {
+    gap: 8px;
+}
+
+.tech-specialties span {
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 3px;
+}
+
+.solid-button {
+    position: relative;
+    padding: 15px 22px;
+    border-radius: 2px 12px 2px 2px;
+    font-weight: 600;
+    box-shadow: 3px 3px 0 var(--paper), 4px 4px 0 var(--lime);
+}
+
+.solid-button:hover {
+    box-shadow: 5px 5px 0 var(--paper), 6px 6px 0 var(--lime);
+}
+
+.signal-panel {
+    position: relative;
+    transform: perspective(1200px) rotateY(-7deg) rotateZ(2deg);
+    border-radius: 12px 12px 12px 2px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 94%, var(--purple)), var(--surface));
+    box-shadow: 15px 25px 0 -12px var(--paper), 15px 25px 0 -11px var(--line), 0 35px 80px #0004;
+}
+
+.signal-panel::before {
+    content: 'DATA / EXPERIMENT';
+    position: absolute;
+    left: 20px;
+    top: -27px;
+    font: 11px var(--font-code);
+    color: var(--purple);
+    letter-spacing: .12em;
+}
+
+.signal-panel::after {
+    content:'{ curiosity: true }';
+    position: absolute;
+    right: -12px;
+    bottom: -28px;
+    background: var(--paper);
+    border: 1px solid var(--purple);
+    color: var(--purple);
+    padding: 11px 16px;
+    font: 12px var(--font-code);
+    box-shadow: 0 10px 25px #0003;
+    transform: rotate(-5deg);
+}
+
+.panel-top strong::before {
+    content: '◆ ';
+    color: var(--lime);
+}
+
+.signal-bars {
+    position: relative;
+}
+
+.signal-bar {
+    box-shadow: 0 -3px 14px #65e8db18;
+    border-top: 2px solid var(--lime);
+    background: linear-gradient(to top, #65e8db12, #65e8db99);
+}
+
+.signal-bar:nth-child(3n) {
+    background: linear-gradient(to top, #a796ff12, #a796ff99);
+    border-top-color: var(--purple);
+    opacity: 1;
+}
+
+.tech-bottom {
+    font-size: 11px;
+}
+
+.tech-bottom a {
+    color: var(--lime);
+}
+
+.discipline-banner {
+    margin: 0;
+    background: var(--lime);
+    color: var(--paper);
+    padding: 21px;
+    letter-spacing: .12em;
+    font-weight: 500;
+}
+
+.discipline-banner b {
+    color: var(--paper);
+}
+
+.section {
+    position: relative;
+}
+
+.section-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.section-number::before {
+    content: '//';
+    color: var(--purple);
+    font-size: 18px;
+}
+
+.section-title {
+    font-weight: 700;
+    font-size: clamp(36px, 4.8vw, 64px);
+    letter-spacing: -.055em;
+}
+
+.section-title em {
+    color: var(--purple);
+}
+
+.project-filters {
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    width: fit-content;
+    border-radius: 6px;
+}
+
+.filter-button {
+    border-color: transparent;
+}
+
+.featured-projects {
+    gap: 32px;
+}
+
+.featured-projects>.project-card {
+    position: relative;
+    border-radius: 4px 22px 4px 4px;
+    padding: 18px 18px 26px;
+    overflow: hidden;
+}
+
+.featured-projects>.project-card::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 45px;
+    height: 3px;
+    background: var(--lime);
+}
+
+.featured-projects>.project-card:nth-child(even)::after {
+    background: var(--purple);
+}
+
+.featured-projects>.project-card:nth-child(even) {
+    margin-top: 48px;
+    margin-bottom: -16px;
+}
+
+.featured-projects .project-content,
+.featured-projects .project-card-top,
+.featured-projects .project-actions {
+    margin-inline: 10px;
+}
+
+.featured-projects .project-cover {
+    min-height: 270px;
+    border-radius: 3px 14px 3px 3px;
+}
+
+.project-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(125deg, transparent 45%, #ffffff08 45%, #ffffff08 46%, transparent 46%);
+}
+
+.project-cover strong {
+    z-index: 1;
+    font-weight: 800;
+    text-shadow: 0 4px 20px #0004;
+}
+
+.cover-games {
+    background-image: radial-gradient(ellipse at 50% 90%, #8c60ef60, transparent 70%), linear-gradient(#a796ff15 1px, transparent 1px), linear-gradient(90deg, #a796ff15 1px, transparent 1px);
+    background-size: auto, 24px 24px, 24px 24px;
+}
+
+.game-doodle {
+    filter: drop-shadow(0 8px 18px #a796ff55);
+    transform: rotate(-12deg);
+}
+
+.cover-motion {
+    background-image: radial-gradient(ellipse at 20% 60%, #3769e455, transparent 70%);
+}
+
+.cover-orbits {
+    transform: rotate(-25deg);
+}
+
+.cover-orbits i {
+    border-color: #94baff;
+    box-shadow: 0 0 20px #94baff22;
+}
+
+.cover-pipeline {
+    background-image: radial-gradient(ellipse at 50% 100%, #18bca233, transparent 70%);
+}
+
+.cover-kanban {
+    transform: perspective(500px) rotateX(12deg) rotateZ(-5deg);
+}
+
+.cover-kanban i {
+    background: #153238;
+    border: 1px solid #45878d;
+    color: #a8dfdd;
+    box-shadow: 4px 5px 0 #08191d;
+}
+
+.cover-kanban b {
+    background: #65e8db66;
+}
+
+.cover-data {
+    background-image: radial-gradient(ellipse at 90% 30%, #65e8db25, transparent 60%), linear-gradient(45deg, transparent 48%, #65e8db12 49%, transparent 50%);
+    background-size: auto, 32px 32px;
+}
+
+.data-flow span {
+    border: 1px solid #65e8db66;
+    background: #65e8db12;
+    color: #a6f5e9;
+    border-radius: 3px;
+}
+
+.project-actions a {
+    color: var(--lime);
+}
+
+.arcade-layout {
+    padding: 40px;
+    background: radial-gradient(ellipse at 80% 50%, #a796ff16, transparent 70%), var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px 30px 4px 4px;
+}
+
+.arcade-console {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--purple);
+    box-shadow: 6px 6px 0 var(--surface), 7px 7px 0 var(--purple);
+    transform: rotate(2deg);
+}
+
+.reaction-target {
+    background-image: linear-gradient(#a796ff0c 1px, transparent 1px), linear-gradient(90deg, #a796ff0c 1px, transparent 1px);
+    background-size: 20px 20px;
+    border-style: dashed;
+    border-color: var(--purple);
+}
+
+.reaction-target[data-state="ready"] {
+    background-image: none;
+    box-shadow: 0 0 35px #65e8db33;
+}
+
+.about-flow-section {
+    border-left: 3px solid var(--purple);
+}
+
+.about-flow-header>i {
+    color: var(--lime);
+}
+
+.toolkit-card {
+    border-radius: 3px 18px 3px 3px;
+    border-top: 2px solid var(--purple);
+}
+
+.toolkit-card:nth-child(even) {
+    border-top-color: var(--lime);
+}
+
+.toolkit-symbol {
+    color: var(--purple);
+}
+
+#experience .split-entry {
+    border-radius: 3px 18px 3px 3px;
+}
+
+#experience .split-entry:hover {
+    box-shadow: 0 12px 35px #0003;
+    border-color: var(--purple);
+}
+
+.education-card {
+    border-radius: 3px 18px 3px 3px;
+    border-top: 2px solid var(--lime);
+}
+
+#contact {
+    background: radial-gradient(ellipse at 100% 0, #a796ff25, transparent 60%), var(--surface);
+    border-radius: 4px 40px 4px 4px;
+    border-top: 2px solid var(--purple);
+}
+
+.footer-wordmark {
+    font-family: var(--font-code);
+    letter-spacing: -1px;
+}
+
+@keyframes orbital-drift {
+    from {
+        transform: rotate(-8deg) translateY(-8px);
+    }
+
+    to {
+        transform: rotate(5deg) translateY(12px);
+    }
+}
+
+@media(min-width:1100px) {
+    .featured-projects>.project-card:first-child .project-cover strong {
+        font-size: 64px;
+    }
+}
+
+@media(max-width:850px) {
+    .tech-intro {
+        padding-bottom: 75px;
+        gap: 55px;
+    }
+
+    .hero-circuit {
+        right: -300px;
+        top: 40px;
+    }
+
+    .signal-panel {
+        transform: none;
+    }
+
+    .hero-coordinate {
+        font-size: 10px;
+    }
+
+    .arcade-layout {
+        padding: 28px;
+        gap: 32px;
+    }
+
+    .arcade-console {
+        transform: none;
+    }
+}
+
+@media(max-width:650px) {
+    .featured-projects>.project-card:nth-child(even) {
+        margin-block: 0;
+    }
+
+    .tech-copy h1 {
+        font-size: clamp(46px, 10.8vw, 70px);
+    }
+
+    .tech-specialties {
+        font-size: 10px;
+    }
+
+    .hero-coordinate {
+        letter-spacing: 0;
+    }
+
+    .signal-panel::after {
+        right: 8px;
+    }
+
+    .arcade-layout {
+        padding: 24px 16px;
+    }
+
+    .featured-projects .project-cover {
+        min-height: 230px;
+    }
+
+    .signal-panel {
+        box-shadow: 0 15px 40px #0003;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .hero-circuit svg {
+        animation: none;
+    }
+}

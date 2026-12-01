@@ -657,22 +657,6 @@
     color-scheme: light;
 }
 
-/* Dark ink stays with the pastel paper, including inherited captions and controls. */
-[data-theme="dark"] .about-flow-section:first-child,
-[data-theme="dark"] .about-flow-section:nth-of-type(5),
-[data-theme="dark"] .about-flow-section:nth-of-type(9),
-[data-theme="dark"] .toolkit-card:nth-child(2),
-[data-theme="dark"] .exp-stats-bar,
-[data-theme="dark"] #contact {
-    --ink: #29261f;
-    --muted: #514837;
-    --surface: #fff7e5;
-    --line: #857858;
-    --color-secondary: #61428f;
-    --color-accent: #8c381e;
-    color: #29261f;
-}
-
 [data-theme="dark"] .intro-copy h1 em::after {
     background: #80452f;
 }
@@ -733,15 +717,4 @@
 [data-theme="dark"] .modal .cert-folder,
 [data-theme="dark"] .modal .resume-option {
     border-color: var(--line);
-}
-
-/* Contact copy sits on orange paper and needs deeper ink than other captions. */
-[data-theme="dark"] #contact {
-    --muted: #392d22;
-}
-
-[data-theme="dark"] #contact .section-intro,
-[data-theme="dark"] #contact .contact-intro,
-[data-theme="dark"] #contact .resume-note {
-    color: #392d22;
 }

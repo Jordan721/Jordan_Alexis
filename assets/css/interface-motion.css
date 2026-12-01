@@ -1,0 +1,215 @@
+/* Native scrolling stays intact, with a high-contrast theme-aware track and thumb. */
+:root,
+[data-theme="dark"] {
+    --scroll-track: #0c0c0e;
+    --scroll-thumb: #8ea3ff;
+    --scroll-hover: #b8fa43;
+}
+
+[data-theme="light"] {
+    --scroll-track: #e2e0d9;
+    --scroll-thumb: #555b78;
+    --scroll-hover: #365c00;
+}
+
+* {
+    scrollbar-width: auto;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+@supports selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-color: auto;
+    }
+
+    ::-webkit-scrollbar {
+        width: 14px;
+        height: 14px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--scroll-track);
+        border: 0;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--scroll-thumb);
+        border: 3px solid var(--scroll-track);
+        border-radius: 8px;
+        box-shadow: none;
+        min-height: 44px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover,
+    ::-webkit-scrollbar-thumb:active {
+        background: var(--scroll-hover);
+    }
+
+    ::-webkit-scrollbar-corner {
+        background: var(--scroll-track);
+    }
+}
+
+.launch-screen[open] .launch-center>.interface-label {
+    animation: launch-reveal .4s ease-out both;
+}
+
+.launch-screen[open] .launch-center h2 {
+    animation: launch-reveal .65s cubic-bezier(.2, .8, .2, 1) .06s both;
+}
+
+.launch-screen[open] #launchDescription {
+    animation: launch-reveal .5s ease-out .12s both;
+}
+
+.launch-screen[open] .launch-paths button {
+    animation: launch-reveal .5s ease-out both;
+}
+
+.launch-screen[open] .launch-paths button:nth-child(1) {
+    animation-delay: .18s;
+}
+
+.launch-screen[open] .launch-paths button:nth-child(2) {
+    animation-delay: .25s;
+}
+
+.launch-screen[open] .launch-paths button:nth-child(3) {
+    animation-delay: .32s;
+}
+
+.launch-screen[open] .launch-enter {
+    animation: launch-reveal .5s ease-out .38s both;
+}
+
+.launch-screen::before {
+    animation: launch-orbit 4s ease-out both;
+}
+
+.featured-projects .project-cover {
+    transition: background-color .3s ease;
+}
+
+.project-cover>strong,
+.game-doodle,
+.cover-kanban {
+    transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+}
+
+@media(hover:hover) and (pointer:fine) {
+    .project-card:hover .project-cover>strong {
+        transform: translateY(-6px);
+    }
+
+    .project-card:hover .game-doodle {
+        transform: rotate(-8deg) scale(1.05);
+    }
+
+    .project-card:hover .cover-kanban {
+        transform: translateY(-5px) rotate(-3deg);
+    }
+
+    .contact-btn {
+        transition: transform .2s ease, background-color .2s ease;
+    }
+
+    .contact-btn:hover {
+        transform: translateY(-3px);
+    }
+}
+
+.signal-bar {
+    transition: height .5s cubic-bezier(.2, .8, .2, 1), background-color .3s;
+}
+
+.primary-nav a {
+    transition: color .2s, background-color .2s;
+}
+
+.interface-dock {
+    transition: box-shadow .25s, border-color .25s;
+}
+
+.interface-dock:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 30px #0005;
+}
+
+.command-menu[open] {
+    animation: launch-reveal .2s ease-out both;
+}
+
+.reaction-target[data-state="ready"] {
+    animation: signal-ready .3s ease-out;
+}
+
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+@keyframes launch-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes launch-orbit {
+    from {
+        transform: rotate(-15deg) scale(.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: rotate(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes signal-ready {
+    from {
+        box-shadow: 0 0 0 0 #b8fa4366;
+    }
+
+    to {
+        box-shadow: 0 0 0 14px #b8fa4300;
+    }
+}
+
+@media(max-width:600px) {
+    .interface-dock button {
+        padding-inline: 10px;
+        font-size: 12px;
+    }
+
+    #readingProgress {
+        padding-inline: 10px;
+        min-width: 44px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media(forced-colors:active) {
+    * {
+        scrollbar-color: auto;
+    }
+}

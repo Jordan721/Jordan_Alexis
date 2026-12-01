@@ -1,0 +1,400 @@
+/* A shared document-window treatment for resume, credentials and course details. */
+.modal {
+    padding: 28px;
+}
+
+.modal .modal-overlay {
+    background: #05060bd1;
+    backdrop-filter: blur(12px);
+}
+
+.modal .modal-content {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 36px;
+    max-height: calc(100dvh - 56px);
+    box-shadow: 0 32px 100px #0006, 0 0 0 1px #ffffff04;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+}
+
+.modal .modal-content::before {
+    content: '';
+    display: block;
+    width: 42px;
+    height: 4px;
+    border-radius: 3px;
+    background: var(--lime);
+    margin-bottom: 25px;
+}
+
+.modal.active>.modal-content {
+    animation: dialog-arrive .24s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.modal .modal-close {
+    position: sticky;
+    float: right;
+    top: 0;
+    margin: -13px -12px 0 12px;
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    z-index: 6;
+    font-size: 18px;
+    box-shadow: none;
+    transition: background .18s, border-color .18s;
+}
+
+.modal .modal-close:hover,
+[data-theme="dark"] .modal .modal-close:hover {
+    transform: none;
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+}
+
+.modal .modal-close:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.modal h2 {
+    color: var(--ink);
+    font-family: 'Chakra Petch', sans-serif;
+    line-height: 1.1;
+    letter-spacing: -.04em;
+    text-align: left;
+}
+
+.modal .modal-subtitle {
+    color: var(--muted);
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 14px 0 0;
+}
+
+.dialog-eyebrow {
+    display: block;
+    font: 12px/1.6 var(--font-code);
+    letter-spacing: .09em;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.modal .resume-modal-content {
+    max-width: 900px;
+    padding: 38px;
+}
+
+.resume-heading {
+    padding: 0 35px 26px 0;
+}
+
+.resume-view .resume-heading h2 {
+    font-size: clamp(34px, 4vw, 52px);
+    margin: 0;
+    text-align: left;
+}
+
+.resume-heading h2 em {
+    color: var(--color-secondary);
+    font-style: normal;
+}
+
+.resume-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.modal .resume-option {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    align-content: start;
+    align-items: start;
+    gap: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 23px;
+    min-width: 0;
+    position: relative;
+    transition: border-color .18s, background .18s, transform .18s;
+}
+
+.modal .resume-option:hover {
+    border-color: var(--color-primary);
+    background: color-mix(in srgb, var(--paper) 95%, var(--color-primary));
+    box-shadow: 0 8px 22px #0002;
+    transform: translateY(-2px);
+}
+
+.resume-option:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.modal .resume-option-icon {
+    height: 44px;
+    width: 44px;
+    border-radius: 10px;
+    color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 10%, var(--paper));
+    border: 1px solid color-mix(in srgb, var(--color-primary) 35%, var(--line));
+    font-size: 18px;
+}
+
+.modal .resume-option:nth-child(2) .resume-option-icon {
+    color: var(--color-secondary);
+    background: color-mix(in srgb, var(--color-secondary) 10%, var(--paper));
+    border-color: color-mix(in srgb, var(--color-secondary) 35%, var(--line));
+}
+
+.modal .resume-option:nth-child(3) .resume-option-icon {
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 10%, var(--paper));
+    border-color: color-mix(in srgb, var(--color-accent) 35%, var(--line));
+}
+
+.modal .resume-option:hover .resume-option-icon {
+    transform: none;
+    box-shadow: none;
+}
+
+.resume-option-copy {
+    gap: 9px;
+}
+
+.modal .resume-option-copy strong {
+    color: var(--ink);
+    font: 600 22px/1.2 'Chakra Petch', sans-serif;
+}
+
+.modal .resume-option-copy small {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+.modal .resume-option-action {
+    font: 500 13px var(--font-code);
+    color: var(--color-primary);
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+    margin-top: auto;
+}
+
+.resume-option-action i {
+    display: none;
+}
+
+.resume-dialog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
+    padding-top: 20px;
+    font: 12px/1.6 var(--font-code);
+}
+
+.resume-dialog-footer i {
+    margin-right: 6px;
+    color: var(--color-primary);
+}
+
+.credential-modal .credential-heading {
+    padding-top: 0;
+}
+
+.credential-modal .credential-shell {
+    width: 1180px;
+    padding: 36px;
+}
+
+.modal .credential-feature,
+.modal .credential-card,
+.modal .credential-detail-info {
+    border-color: var(--line);
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.modal .credential-feature:hover,
+.modal .credential-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 25px #0002;
+}
+
+.credential-modal .credential-filters>button {
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+.modal .credential-primary {
+    border-radius: 6px;
+    background: var(--color-primary);
+    color: var(--paper);
+    border-color: var(--color-primary);
+}
+
+.modal .credential-secondary {
+    border-radius: 6px;
+}
+
+.modal .course-info-view,
+.modal .course-details {
+    color: var(--ink);
+}
+
+.modal .course-header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+}
+
+.modal .course-header h2,
+[data-theme="dark"] .modal .course-header h2 {
+    color: var(--ink);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+.modal .course-subtitle,
+.modal .course-description,
+.modal .course-section p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.modal .course-section {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.modal .course-section h3 {
+    color: var(--ink);
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.modal .course-section li {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--muted);
+}
+
+.modal .course-module {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
+    background: var(--surface);
+    font-size: 14px;
+}
+
+.modal .course-module-details {
+    color: var(--muted);
+    background: var(--paper);
+}
+
+.modal .course-footer {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+}
+
+.modal .course-link-btn,
+[data-theme="dark"] .modal .course-link-btn {
+    border-radius: 6px;
+    padding: 12px 16px;
+    background: var(--color-primary);
+    color: var(--paper);
+    font-size: 14px;
+    box-shadow: none;
+}
+
+@keyframes dialog-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media(max-width:650px) {
+    .modal {
+        padding: 12px;
+    }
+
+    .modal .modal-content,
+    .modal .resume-modal-content,
+    .credential-modal .credential-shell {
+        padding: 24px 20px;
+        max-height: calc(100dvh - 24px);
+        border-radius: 12px;
+    }
+
+    .modal .modal-close {
+        margin: -9px -6px 0 8px;
+    }
+
+    .resume-options {
+        grid-template-columns: 1fr;
+    }
+
+    .modal .resume-option {
+        grid-template-columns: 42px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        gap: 12px 16px;
+        padding: 18px;
+    }
+
+    .modal .resume-option-action {
+        grid-column: 2;
+        width: 100%;
+    }
+
+    .modal .resume-option-copy strong {
+        font-size: 20px;
+    }
+
+    .resume-heading {
+        padding-right: 20px;
+    }
+
+    .resume-dialog-footer>span:last-child {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .modal.active>.modal-content {
+        animation: none;
+    }
+
+    .modal .resume-option {
+        transition: none;
+    }
+}

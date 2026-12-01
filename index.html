@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jordan Alexis | Programmer & Full-Stack Developer, Multimedia & Data Analytics Developer</title>
+    <title>Jordan Alexis | Development, Data & Gaming</title>
     <meta name="description"
         content="Portfolio of Jordan Alexis — Programmer and Multimedia & Data Analytics Developer. Explore projects, skills, experience, and certifications.">
 
@@ -43,60 +43,38 @@
 </head>
 
 <body>
+    <dialog id="launchScreen" class="launch-screen" aria-labelledby="launchTitle" aria-describedby="launchDescription">
+        <div class="launch-top"><a href="#home" class="launch-brand" data-launch="home">JA / SYSTEM</a><span>PERSONAL PORTFOLIO · INTERACTIVE EDITION</span><button type="button" class="launch-skip" data-launch="home">Skip intro</button></div>
+        <div class="launch-center"><p class="interface-label">DEVELOPER. ANALYST. PLAYER.</p><h2 id="launchTitle">ENTER THE<br><span>OTHER SIDE.</span></h2><p id="launchDescription">A playground for code, data, and ideas.<br>Choose your entry point. Make yourself at home.</p>
+        <div class="launch-paths"><button type="button" data-launch="projects" data-category="development"><span class="path-icon" aria-hidden="true">&lt;/&gt;</span><strong>Explore the builds</strong><span>Software & experiments</span></button><button type="button" data-launch="projects" data-category="data"><span class="path-icon" aria-hidden="true">▥</span><strong>Follow the data</strong><span>Analytics & workflows</span></button><button type="button" data-launch="arcade"><span class="path-icon" aria-hidden="true">✚</span><strong>Press play</strong><span>A quick reflex challenge</span></button></div>
+        <button type="button" class="launch-enter" data-launch="home">Enter portfolio <kbd>ENTER</kbd></button></div>
+        <div class="launch-bottom"><span>JORDAN ALEXIS</span><span>BUILT FOR CURIOUS MINDS</span><span>CODE / DATA / PLAY</span></div>
+    </dialog>
+    <dialog id="commandMenu" class="command-menu" aria-labelledby="commandTitle"><div class="command-heading"><h2 id="commandTitle">Where to?</h2><button type="button" id="closeCommand" aria-label="Close navigator">ESC</button></div><label class="sr-only" for="commandSearch">Find a section</label><input type="search" id="commandSearch" placeholder="Find work, skills, experience…" autocomplete="off"><div id="commandResults"><a href="#home">Home <span>Overview</span></a><a href="#projects">Projects <span>Explore the builds</span></a><a href="#arcade">Play lab <span>Reaction challenge</span></a><a href="#playground">Interactive lab <span>Data playground & debugging puzzles</span></a><a href="#about">About <span>Meet Jordan</span></a><a href="#experience">Experience <span>The journey</span></a><a href="#arsenal">Toolkit <span>Skills & technologies</span></a><a href="#education">Education <span>Learning & credentials</span></a><a href="#contact">Contact <span>Connect</span></a></div><p id="commandEmpty" hidden>No matching sections. Try “projects” or “play”.</p><div class="command-footer">Navigate with Tab · Open with Enter · Close with Escape</div></dialog>
+    <div class="interface-dock" aria-label="Portfolio controls"><button type="button" id="openCommand">Navigate <kbd>Ctrl K</kbd></button><button type="button" id="replayLaunch">Start screen</button><span id="readingProgress" aria-label="Page scroll progress">0%</span></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-        <a class="wordmark" href="#home" aria-label="Jordan Alexis home">ja<span>✳</span></a>
+        <a class="wordmark" href="#home" aria-label="Jordan Alexis home">ja<span>.dev</span></a>
         <nav id="primaryNav" class="primary-nav" aria-label="Main navigation"><span class="nav-highlight"
                 aria-hidden="true"></span>
             <a href="#projects" data-section="projects">Work</a><a href="#about" data-section="about">About</a><a
                 href="#experience" data-section="experience">Experience</a><a href="#arsenal"
                 data-section="arsenal">Toolkit</a><a href="#education" data-section="education">Education</a><a
-                href="#github-activity" data-section="github-activity">Activity</a><a href="#contact"
-                data-section="contact">Contact ↗</a>
+                href="#github-activity" data-section="github-activity">Activity</a><a href="#playground" data-section="playground">Lab</a><a href="#contact"
+                data-section="contact">Contact</a>
         </nav>
         <div class="header-actions"><button id="themeButton" class="theme-button" type="button"
                 aria-label="Switch to dark theme"><i class="fas fa-moon" aria-hidden="true"></i></button><button
                 id="menuButton" class="menu-button" type="button" aria-expanded="false" aria-controls="primaryNav">Menu
                 <span aria-hidden="true">☰</span></button></div>
     </header>
-    <section class="studio-hero" id="home" aria-labelledby="introTitle">
-        <div class="hero-topline"><span>JORDAN ALEXIS / DEVELOPER & CREATIVE THINKER</span><span
-                class="hero-edition">INDEPENDENT MIND / INTERCONNECTED IDEAS</span></div>
-        <div class="intro-grid">
-            <div class="intro-copy">
-                <p class="eyebrow"><span></span> DEVELOPER BRAIN. CREATIVE SOUL.</p>
-                <h1 id="introTitle"><span class="headline-line">Serious code.</span><br><span
-                        class="headline-line">Playful</span><br><em>possibilities.</em><span class="title-star"
-                        aria-hidden="true">✳</span></h1>
-                <p class="intro-description">I’m Jordan—a full-stack developer with a creative streak. I build useful
-                    web experiences and find the stories hiding in data.</p>
-                <p class="career-focus"><strong>Career focus</strong> Seeking software development and data analytics
-                    opportunities where I can build useful tools, simplify workflows, and turn data into clear insights.
-                </p>
-                <div class="intro-actions"><a class="solid-button" href="#projects">Discover my work <span
-                            aria-hidden="true">↘</span></a><button class="text-button" onclick="openResumeModal()">View
-                        my resume ↗</button></div>
-            </div>
-            <div class="portrait-composition"><span class="collage-note" aria-hidden="true">a human, not a
-                    template.</span><svg class="portrait-doodle" viewBox="0 0 160 120" fill="none" aria-hidden="true">
-                    <path d="M12 17C110-10 143 53 67 58C9 61 70 104 133 88M117 70l22 19-25 12" stroke="currentColor"
-                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                <div class="portrait-label">MEET THE MAKER <span aria-hidden="true">↙</span></div>
-                <div class="portrait-frame"><img src="Me.png" alt="Jordan Alexis" width="560" height="660"
-                        fetchpriority="high"></div>
-                <div class="portrait-sticker"><span aria-hidden="true">✳</span>A LITTLE<br>DIFFERENT.</div>
-                <div class="portrait-caption"><span>01 / A WORK IN PROGRESS, ALWAYS.</span><a href="#about"
-                        aria-label="More about Jordan">↗</a></div>
-            </div>
-        </div>
-        <div class="creative-note"><span aria-hidden="true">↳</span>
-            <p>Somewhere between a sketchbook<br>and a well-organized codebase.</p><span class="note-spark"
-                aria-hidden="true">✺</span>
-        </div>
-        <div class="hero-bottom"><span>SCROLL TO EXPLORE ↓</span>
-            <p>Where development, data, and imagination meet.</p><span>HTML / CSS / JS / PYTHON / SQL</span>
-        </div>
-    </section>
+    <section class="tech-hero" id="home" aria-labelledby="introTitle">
+<div class="hero-circuit" aria-hidden="true"><svg viewBox="0 0 900 700" fill="none"><defs><linearGradient id="circuitColor"><stop stop-color="#65e8db"/><stop offset="1" stop-color="#a796ff"/></linearGradient></defs><g stroke="url(#circuitColor)" stroke-width="1"><ellipse cx="520" cy="330" rx="280" ry="260"/><ellipse cx="520" cy="330" rx="170" ry="260"/><ellipse cx="520" cy="330" rx="70" ry="260"/><ellipse cx="520" cy="330" rx="280" ry="90"/><ellipse cx="520" cy="330" rx="280" ry="180"/><path d="M240 330h560M520 70v520M80 180h140l80 80M660 120l80-65h130M700 520l60 60h110M180 510h90l70-70"/></g><g fill="#65e8db"><circle cx="300" cy="260" r="5"/><circle cx="660" cy="120" r="5"/><circle cx="700" cy="520" r="5"/><circle cx="340" cy="440" r="5"/></g></svg></div>
+<div class="hero-kicker">PORTFOLIO / JORDAN ALEXIS</div>
+<div class="hero-coordinate" aria-hidden="true">[ HUMAN CREATIVITY × MACHINE LOGIC ]</div>
+<div class="tech-intro"><div class="tech-copy"><p class="interface-label">A HUMAN AT THE KEYBOARD</p><h1 id="introTitle">MAKE IT<br>SMART.<br><span>MAKE IT PLAY.</span></h1><p>I’m Jordan Alexis. I build software, untangle data, and turn curiosity into things you can actually use. Welcome to my corner of the internet.</p><div class="intro-actions"><a class="solid-button" href="#projects">Explore the builds</a><button class="text-button" onclick="openResumeModal()">View resume</button></div><div class="tech-specialties"><span>&lt;/&gt; DEVELOPMENT</span><span>▥ DATA</span><span>✚ PLAY</span></div></div>
+<div class="signal-panel" aria-label="Interactive sample analytics dashboard"><div class="panel-top"><strong>insight.engine</strong><span>INTERACTIVE DEMO</span></div><div class="signal-heading"><div><span class="tech-label">Turning activity into insight</span><h2>Behind every interaction,<br>there’s a story.</h2></div><div class="chart-controls" aria-label="Chart metric"><button type="button" data-metric="sessions" aria-pressed="true">Sessions</button><button type="button" data-metric="retention" aria-pressed="false">Retention</button></div></div><div class="signal-bars" id="signalBars" aria-hidden="true"></div><p class="signal-summary" id="signalSummary" aria-live="polite">Sessions grow from 18k to 94k across 12 sample periods.</p><div class="panel-footer"><span>SAMPLE DATA / 12 PERIODS</span><span>EXPLORE THE SIGNAL</span></div></div></div>
+<div class="tech-bottom"><span>SOFTWARE DEVELOPMENT & DATA ANALYTICS</span><a href="#playground">Try the interactive lab</a><span>KEEP EXPLORING ↓</span></div></section>
     <div class="discipline-banner" aria-label="Areas of focus"><span>FULL-STACK DEVELOPMENT</span><b
             aria-hidden="true">✳</b><span>DATA ANALYTICS</span><b aria-hidden="true">✳</b><span>INTERACTIVE
             EXPERIENCES</span><b aria-hidden="true">✳</b></div>
@@ -106,11 +84,11 @@
         <!-- Featured Projects Section -->
         <section id="projects" class="section">
             <div class="section-header"><span class="section-number">01 / SELECTED WORK</span>
-                <h2 class="section-title">Good ideas.<br><em>Real things.</em></h2>
-                <p class="section-intro">Useful tools, playful experiments, and ideas brought to life through code.</p>
+                <h2 class="section-title">Code. Analyze. <em>Play.</em></h2>
+                <p class="section-intro">Explore the tools, data workflows, and interactive experiments behind my work.</p>
             </div>
 
-            <div class="projects-grid featured-projects">
+            <div class="project-filters" role="group" aria-label="Filter projects"><button type="button" class="filter-button" data-filter="all" aria-pressed="true">All work</button><button type="button" class="filter-button" data-filter="data" aria-pressed="false">Data & analytics</button><button type="button" class="filter-button" data-filter="development" aria-pressed="false">Development</button><button type="button" class="filter-button" data-filter="gaming" aria-pressed="false">Gaming</button></div><p id="filterStatus" class="filter-status" aria-live="polite">All projects · expand the archive for more</p><div class="projects-grid featured-projects">
                 <article class="project-card glass-card project-card-featured" data-aos="fade-up">
                     <div class="project-cover cover-games"><span class="cover-stamp" aria-hidden="true">INSERT
                             CURIOSITY</span><svg class="game-doodle" viewBox="0 0 170 100" aria-hidden="true">
@@ -140,14 +118,14 @@
                     <div class="project-link project-actions"><a
                             href="https://jordan721.github.io/Development-Showcase/Game_Vault/index.html"
                             target="_blank" rel="noopener noreferrer" aria-label="Game Vault: Live demo">Live demo
-                            ↗</a><a href="https://github.com/Jordan721/Development-Showcase/tree/main/Game_Vault"
+                           </a><a href="https://github.com/Jordan721/Development-Showcase/tree/main/Game_Vault"
                             target="_blank" rel="noopener noreferrer" aria-label="Game Vault: Source code">Source code
-                            ↗</a></div>
+                           </a></div>
                 </article>
 
                 <article class="project-card glass-card" data-aos="fade-up">
                     <div class="project-cover cover-motion"><span class="motion-label" aria-hidden="true">MOVE OUTSIDE
-                            THE LINES ↗</span>
+                            THE LINES</span>
                         <div class="cover-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
                         <strong>Animate<span>Lab</span></strong><span>AN EXPERIMENT IN MOTION</span>
                     </div>
@@ -168,15 +146,15 @@
                     <div class="project-link project-actions"><a
                             href="https://jordan721.github.io/Development-Showcase/Personal_Projects/AnimateLab/index.html"
                             target="_blank" rel="noopener noreferrer" aria-label="AnimateLab: Live demo">Live demo
-                            ↗</a><a
+                           </a><a
                             href="https://github.com/Jordan721/Development-Showcase/tree/main/Personal_Projects/AnimateLab"
                             target="_blank" rel="noopener noreferrer" aria-label="AnimateLab: Source code">Source code
-                            ↗</a></div>
+                           </a></div>
                 </article>
 
                 <article class="project-card glass-card" data-aos="fade-up">
                     <div class="project-cover cover-pipeline"><span class="pipeline-stamp" aria-hidden="true">NEXT
-                            CHAPTER ↗</span><span>YOUR NEXT CHAPTER, ORGANIZED.</span><strong>PipelineTrack</strong>
+                            CHAPTER</span><span>YOUR NEXT CHAPTER, ORGANIZED.</span><strong>PipelineTrack</strong>
                         <div class="cover-kanban" aria-hidden="true">
                             <i>Saved<b></b><b></b></i><i>Applied<b></b></i><i>Interview<b></b><b></b></i></div>
                     </div>
@@ -198,10 +176,10 @@
                     <div class="project-link project-actions"><a
                             href="https://jordan721.github.io/Development-Showcase/Personal_Projects/PipelineTrack/index.html"
                             target="_blank" rel="noopener noreferrer" aria-label="PipelineTrack: Live demo">Live demo
-                            ↗</a><a
+                           </a><a
                             href="https://github.com/Jordan721/Development-Showcase/tree/main/Personal_Projects/PipelineTrack"
                             target="_blank" rel="noopener noreferrer" aria-label="PipelineTrack: Source code">Source
-                            code ↗</a></div>
+                            code</a></div>
                 </article>
 
                 <article id="data-pipeline-project" class="project-card glass-card">
@@ -246,10 +224,10 @@
                     <div class="project-link project-actions"><a
                             href="https://jordan721.github.io/Development-Showcase/Professional_Projects/Data_Pipeline/index.html"
                             target="_blank" rel="noopener noreferrer" aria-label="Data Pipeline: Live demo">Live demo
-                            ↗</a><a
+                           </a><a
                             href="https://github.com/Jordan721/Development-Showcase/tree/main/Professional_Projects/Data_Pipeline"
                             target="_blank" rel="noopener noreferrer" aria-label="Data Pipeline: Source code">Source
-                            code ↗</a></div>
+                            code</a></div>
                 </article>
                 <!-- Collapsible extra projects -->
                 <div class="projects-extra" id="projectsExtra">
@@ -271,10 +249,10 @@
                         <div class="project-link project-actions"><a
                                 href="https://jordan721.github.io/Development-Showcase/Personal_Projects/Bagely_Bytes_Programming/index.html"
                                 target="_blank" rel="noopener noreferrer" aria-label="Bagely Bytes: Live demo">Live demo
-                                ↗</a><a
+                               </a><a
                                 href="https://github.com/Jordan721/Development-Showcase/tree/main/Personal_Projects/Bagely_Bytes_Programming"
                                 target="_blank" rel="noopener noreferrer" aria-label="Bagely Bytes: Source code">Source
-                                code ↗</a></div>
+                                code</a></div>
                     </article>
 
 
@@ -299,10 +277,10 @@
                         <div class="project-link project-actions"><a
                                 href="https://jordan721.github.io/Development-Showcase/Professional_Projects/One_Heck_Of_A_Sandwich_Web_Edition/index.html"
                                 target="_blank" rel="noopener noreferrer"
-                                aria-label="One Heck Of A Sandwich: Live demo">Live demo ↗</a><a
+                                aria-label="One Heck Of A Sandwich: Live demo">Live demo</a><a
                                 href="https://github.com/Jordan721/Development-Showcase/tree/main/Professional_Projects/One_Heck_Of_A_Sandwich_Web_Edition"
                                 target="_blank" rel="noopener noreferrer"
-                                aria-label="One Heck Of A Sandwich: Source code">Source code ↗</a></div>
+                                aria-label="One Heck Of A Sandwich: Source code">Source code</a></div>
                     </article>
 
                     <article class="project-card glass-card">
@@ -325,10 +303,10 @@
                         <div class="project-link project-actions"><a
                                 href="https://jordan721.github.io/Development-Showcase/Academic_Projects/Dimensional_Playground/index.html"
                                 target="_blank" rel="noopener noreferrer"
-                                aria-label="Dimensional Playground: Live demo">Live demo ↗</a><a
+                                aria-label="Dimensional Playground: Live demo">Live demo</a><a
                                 href="https://github.com/Jordan721/Development-Showcase/tree/main/Academic_Projects/Dimensional_Playground"
                                 target="_blank" rel="noopener noreferrer"
-                                aria-label="Dimensional Playground: Source code">Source code ↗</a></div>
+                                aria-label="Dimensional Playground: Source code">Source code</a></div>
                     </article>
 
                     <article class="project-card glass-card">
@@ -350,7 +328,7 @@
                         <div class="project-link project-actions"><a
                                 href="https://github.com/Year-Up-United-SPR-2025/Capstones" target="_blank"
                                 rel="noopener noreferrer" aria-label="YUU Capstone Projects: Source code">Source code
-                                ↗</a></div>
+                               </a></div>
                     </article>
 
                     <article class="project-card glass-card">
@@ -371,7 +349,7 @@
                         </div>
                         <div class="project-link project-actions"><a
                                 href="https://github.com/Year-Up-United-SPR-2025/Workshops" target="_blank"
-                                rel="noopener noreferrer" aria-label="YUU Workshops: Source code">Source code ↗</a>
+                                rel="noopener noreferrer" aria-label="YUU Workshops: Source code">Source code</a>
                         </div>
                     </article>
                 </div>
@@ -389,14 +367,16 @@
             </div>
         </section>
 
-        <section id="about" class="section about-section">
+
+
+<section id="about" class="section about-section">
 
             <div class="section-header"><span class="section-number">02 / BEHIND THE WORK</span>
-                <h2 class="section-title">A curious mind.<br><em>A maker’s instinct.</em></h2>
+                <h2 class="section-title">The person <em>behind the systems.</em></h2>
                 <p class="section-intro">A little about the person behind the projects.</p>
             </div>
 
-            <div class="profile-card glass-card story-cards">
+            <div class="profile-card story-cards">
                 <article class="about-flow-section">
                     <div class="about-flow-header"><i class="fas fa-gamepad" aria-hidden="true"></i>
                         <h3>My story</h3>
@@ -422,7 +402,7 @@
                     </ol>
                     <a class="story-link"
                         href="https://jordan721.github.io/Development-Showcase/Personal_Projects/PipelineTrack/index.html"
-                        target="_blank" rel="noopener noreferrer">Explore PipelineTrack ↗</a>
+                        target="_blank" rel="noopener noreferrer">Explore PipelineTrack</a>
                     <a class="story-link" href="#data-pipeline-project">See the data workflow ↘</a>
                 </article>
                 <article class="about-flow-section">
@@ -434,7 +414,7 @@
                     <p>That interest still shapes my projects: a little playfulness, room to experiment, and attention
                         to how an experience feels.</p>
                     <a class="story-link" href="https://jordan721.github.io/Development-Showcase/Game_Vault/index.html"
-                        target="_blank" rel="noopener noreferrer">Step into Game Vault ↗</a>
+                        target="_blank" rel="noopener noreferrer">Step into Game Vault</a>
                 </article>
             </div>
 
@@ -443,7 +423,7 @@
         <!-- Experience Section (merged with Career Journey) -->
         <section id="experience" class="section">
             <div class="section-header"><span class="section-number">03 / THE JOURNEY</span>
-                <h2 class="section-title">Always learning.<br>Always building.</h2>
+                <h2 class="section-title">Experience that <em>connects the dots.</em></h2>
                 <p class="section-intro">Different roles. New skills. Meaningful milestones. A collection of the
                     experiences that shaped how I build.</p>
             </div>
@@ -564,7 +544,7 @@
 
                 <!-- 2025 Morgan Stanley -->
                 <div id="journey-enterprise" class="split-entry job" data-year="2025" data-type="job">
-                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">03 / ↗</span>
+                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">03 /</span>
                     </div>
                     <div class="split-left">
                         <span class="split-year">2025</span>
@@ -583,7 +563,7 @@
                             <dd>Working with enterprise data strengthened my approach to validation, repeatable
                                 reporting, and traceable development.</dd>
                         </dl><a class="story-link role-work-link" href="#data-pipeline-project">Related portfolio demo:
-                            Data Pipeline ↗</a>
+                            Data Pipeline</a>
                         <details class="journey-more">
                             <summary><span class="journey-more-closed">More about this role</span><span
                                     class="journey-more-open">Show fewer details</span><span aria-hidden="true">+</span>
@@ -654,7 +634,7 @@
 
                 <!-- 2023 Tip Top Shoes -->
                 <div class="split-entry job" data-year="2023" data-type="job">
-                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">07 / ↗</span>
+                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">07 /</span>
                     </div>
                     <div class="split-left">
                         <span class="split-year">2023</span>
@@ -691,7 +671,7 @@
 
                 <!-- 2021 Unadat -->
                 <div class="split-entry job" data-year="2021" data-type="job">
-                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">08 / ↗</span>
+                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">08 /</span>
                     </div>
                     <div class="split-left">
                         <span class="split-year">2021</span>
@@ -727,7 +707,7 @@
 
                 <!-- 2020 B&A Appliances -->
                 <div class="split-entry job" data-year="2020" data-type="job">
-                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">09 / ↗</span>
+                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">09 /</span>
                     </div>
                     <div class="split-left">
                         <span class="split-year">2020</span>
@@ -760,7 +740,7 @@
 
                 <!-- 2019 WBAI Radio -->
                 <div class="split-entry job" data-year="2019" data-type="job">
-                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">10 / ↗</span>
+                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">10 /</span>
                     </div>
                     <div class="split-left">
                         <span class="split-year">2019</span>
@@ -809,7 +789,7 @@
 
                 <!-- 2018 Challenge Publisher -->
                 <div class="split-entry job" data-year="2018" data-type="job">
-                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">12 / ↗</span>
+                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">12 /</span>
                     </div>
                     <div class="split-left">
                         <span class="split-year">2018</span>
@@ -841,7 +821,7 @@
 
                 <!-- 2017 BNIA Office Assistant -->
                 <div class="split-entry job" data-year="2017" data-type="job">
-                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">13 / ↗</span>
+                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">13 /</span>
                     </div>
                     <div class="split-left">
                         <span class="split-year">2017</span>
@@ -877,7 +857,7 @@
 
                 <!-- 2017 Summer Youth Enrichment Program -->
                 <div class="split-entry job" data-year="2017" data-type="job">
-                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">14 / ↗</span>
+                    <div class="journey-card-topline"><span>WORK CHAPTER</span><span aria-hidden="true">14 /</span>
                     </div>
                     <div class="split-left">
                         <span class="split-year">2017</span>
@@ -930,7 +910,7 @@
         <!-- Skills Section -->
         <section id="arsenal" class="section">
             <div class="section-header"><span class="section-number">04 / THE TOOLKIT</span>
-                <h2 class="section-title">Many tools.<br>One curious mind.</h2>
+                <h2 class="section-title">The stack behind <em>the work.</em></h2>
                 <p class="section-intro">A mix of technical depth, creative practice, and the skills to bring people and
                     ideas together.</p>
             </div>
@@ -1276,7 +1256,7 @@
         </section>
         <section id="education" class="section">
             <div class="section-header"><span class="section-number">05 / THE FOUNDATION</span>
-                <h2 class="section-title">Learning never<br>stands still.</h2>
+                <h2 class="section-title">Always learning. <em>Always leveling up.</em></h2>
                 <p class="section-intro">Formal education, focused training, and a habit of asking better questions.</p>
             </div>
             <div class="education-credentials"><button onclick="openCertificatesModal();" class="about-cta-btn">
@@ -1431,7 +1411,7 @@
         <!-- GitHub Activity Feed Section -->
         <section id="github-activity" class="section github-section">
             <div class="section-header"><span class="section-number">06 / IN THE OPEN</span>
-                <h2 class="section-title">The work<br>between the work.</h2>
+                <h2 class="section-title">From the <em>commit log.</em></h2>
                 <p class="section-intro">A live look at my repositories, contributions, and latest commits.</p>
             </div>
 
@@ -1503,10 +1483,28 @@
             </div>
         </section>
 
+        <section id="playground" class="section" aria-labelledby="playgroundTitle">
+            <div class="section-header"><span class="section-number">THE INTERACTIVE LAB</span><h2 class="section-title" id="playgroundTitle">Less watching.<br><em>More experimenting.</em></h2><p class="section-intro">Explore a dataset. Catch a bug. Get a feel for how I approach data and code.</p></div>
+            <div class="lab-window">
+                <div class="panel-top"><strong>data.playground</strong><span>FICTIONAL GAMING DATA / HANDS-ON DEMO</span></div>
+                <div class="lab-heading"><h3>Find the story in the scores.</h3><p>Compare sample game sessions. Change the genre, dataset, or metric to see how the picture changes.</p></div>
+                <div class="lab-controls"><label>Dataset<select id="labDataset"><option value="weekend">Weekend sessions</option><option value="weekday">Weekday sessions</option></select></label><label>Genre<select id="labGenre"><option value="all">All genres</option><option value="Platformer">Platformer</option><option value="RPG">RPG</option><option value="Puzzle">Puzzle</option></select></label><label>Compare<select id="labMetric"><option value="players">Players</option><option value="minutes">Average session (minutes)</option></select></label><button type="button" class="lab-secondary" id="labReset">Reset filters</button></div>
+                <dl class="lab-stats"><div><dt>Games in view</dt><dd id="labGames">—</dd></div><div><dt>Total players</dt><dd id="labPlayers">—</dd></div><div><dt>Avg. session / player</dt><dd id="labMinutes">—</dd></div></dl>
+                <div id="labChart" class="lab-chart" role="img" aria-label="Sample game comparison"></div><p id="labInsight" class="lab-insight" aria-live="polite"></p>
+                <details class="lab-table-details"><summary>Inspect the sample records</summary><div class="lab-table-scroll"><table class="lab-table"><caption>Illustrative records for the selected dataset and genre</caption><thead><tr><th scope="col">Game</th><th scope="col">Genre</th><th scope="col">Players</th><th scope="col">Avg. minutes</th></tr></thead><tbody id="labTableBody"></tbody></table></div></details>
+            </div>
+            <div class="lab-window debug-window">
+                <div class="panel-top"><strong>debug.challenge</strong><span id="debugProgress">PUZZLE 1 / 3</span></div>
+                <div class="debug-layout"><div><div class="lab-heading"><h3 id="debugTitle">Spot the bug.</h3><p id="debugPrompt"></p></div><pre class="debug-code"><code id="debugCode"></code></pre><p class="debug-context">JavaScript · No code execution needed. Pick the fix you’d make.</p></div><div class="debug-answer-panel"><fieldset id="debugChoices"><legend>Choose the fix</legend></fieldset><div class="debug-actions"><button type="button" class="solid-button" id="debugCheck">Check answer</button><button type="button" class="lab-secondary" id="debugReveal">Explain the fix</button></div><div id="debugFeedback" class="debug-feedback" aria-live="polite"></div><div class="debug-bottom"><span id="debugScore">0 / 3 solved</span><button type="button" class="lab-secondary" id="debugNext">Next puzzle</button></div></div></div>
+            </div>
+        </section>
+
+        <section id="arcade" class="section" aria-labelledby="arcadeTitle"><div class="arcade-layout"><div class="arcade-copy"><span class="section-number">THE PLAY LAB</span><h2 class="section-title" id="arcadeTitle">A little competition.<br><em>A lot of curiosity.</em></h2><p>Games sparked my interest in building interactive experiences. Here’s a quick reaction challenge: start a round, wait for the target to turn cyan, then hit it as fast as you can.</p><p>Your result is measured in milliseconds. Click, tap, or press Enter or Space while the target is focused.</p><a class="text-button" href="https://jordan721.github.io/Development-Showcase/Game_Vault/index.html" target="_blank" rel="noopener noreferrer">Explore Game Vault</a></div><div class="arcade-console"><div class="panel-top"><strong>reaction.test</strong><span>QUICK PLAY</span></div><button type="button" class="reaction-target" id="reactionTarget" data-state="idle">WAIT FOR THE SIGNAL</button><p id="reactionStatus" aria-live="polite">Ready when you are. Start a round to test your reflexes.</p><button type="button" class="solid-button" id="reactionStart">Start round</button></div></div></section>
+
         <!-- Contact Section -->
         <section id="contact" class="section">
             <div class="section-header"><span class="section-number">07 / YOUR NEXT IDEA</span>
-                <h2 class="section-title">Got a wild idea?<br><em>Let’s build it.</em></h2>
+                <h2 class="section-title">Let’s build <em>what’s next.</em></h2>
                 <p class="section-intro">Have a project, an opportunity, or a good question? Let’s start a conversation.
                 </p>
             </div>
@@ -1556,7 +1554,7 @@
     </footer>
 
     <!-- Resume Modal -->
-    <div id="resumeModal" class="modal" role="dialog" aria-modal="true" tabindex="-1">
+    <div id="resumeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resumeTitle" aria-describedby="resumeDescription" tabindex="-1">
         <div class="modal-overlay" onclick="closeResumeModal()"></div>
         <div class="modal-content glass-modal resume-modal-content">
             <button class="modal-close" aria-label="Close dialog" onclick="closeResumeModal()">
@@ -1564,8 +1562,8 @@
             </button>
 
             <div class="resume-view">
-                <h2>Choose Resume</h2>
-                <p class="modal-subtitle">Select the version that best matches what you want to review</p>
+                <div class="resume-heading"><span class="dialog-eyebrow">JORDAN ALEXIS / THE DOCUMENT DESK</span><h2 id="resumeTitle">A closer look<br>at <em>the experience.</em></h2>
+                <p class="modal-subtitle" id="resumeDescription">Choose a resume tailored to what you’re looking for.</p></div>
 
                 <div class="resume-options">
                     <a href="./Jordan_Alexis.pdf?v=2" target="_blank" rel="noopener noreferrer" class="resume-option">
@@ -1612,6 +1610,7 @@
                                 class="fas fa-arrow-up-right-from-square"></i></span>
                     </a>
                 </div>
+                <div class="resume-dialog-footer"><span><i class="far fa-file-pdf" aria-hidden="true"></i> PDF documents · Open in a new tab</span><span>ESC to close</span></div>
             </div>
         </div>
     </div>
@@ -1641,14 +1640,14 @@
                                     ANALYTICS</span><strong>Google Data Analytics Professional
                                     Certificate</strong><span>Google · Coursera</span><span
                                     class="credential-feature-action">Explore the full credential
-                                    ↗</span></span></button><button class="credential-feature completed-itsupport"
+                                   </span></span></button><button class="credential-feature completed-itsupport"
                             type="button" data-credential="credential-17"><span class="credential-feature-art"
                                 aria-hidden="true">⌘<span>PROGRAM<br>COMPLETE.</span></span><span
                                 class="credential-feature-copy"><span class="credential-eyebrow">✓ COMPLETED / IT
                                     SUPPORT</span><strong>Google IT Support Professional
                                     Certificate</strong><span>Google · Coursera</span><span
                                     class="credential-feature-action">Explore the full credential
-                                    ↗</span></span></button></div>
+                                   </span></span></button></div>
                 </section>
                 <div class="credential-toolbar">
                     <div class="credential-filters" role="group" aria-label="Filter certifications"><button
@@ -1893,19 +1892,19 @@
                     </div>
                     <aside class="credential-detail-info" aria-label="Credential information">
                         <h3>The original credential</h3><a id="credentialOpenPdf" target="_blank"
-                            rel="noopener noreferrer" class="credential-primary">Open PDF ↗</a><a
+                            rel="noopener noreferrer" class="credential-primary">Open PDF</a><a
                             id="credentialDownload" class="credential-secondary" download>Download certificate ↓</a><a
                             id="credentialVerify" target="_blank" rel="noopener noreferrer" class="credential-secondary"
-                            hidden>View provider badge ↗</a>
+                            hidden>View provider badge</a>
                         <div class="credential-skill-section">
                             <h3>Top skills</h3>
                             <p id="credentialSkillsDescription">Selected skill highlights.</p>
                             <div id="credentialSkills" class="credential-skill-tags"></div><a
                                 id="credentialSkillsSource" class="credential-syllabus" target="_blank"
-                                rel="noopener noreferrer">View provider curriculum ↗</a>
+                                rel="noopener noreferrer">View provider curriculum</a>
                         </div><button id="credentialProgram" type="button" class="credential-secondary">Explore the
                             program →</button><a id="credentialRelated" class="credential-related">See related work
-                            ↗</a>
+                           </a>
                     </aside>
                 </div>
             </div>
@@ -2443,6 +2442,10 @@
     <script src="assets/js/activity.js"></script>
     <script src="assets/js/navigation-theme.js"></script>
     <script src="assets/js/motion-toolkit.js"></script>
+<script src="assets/js/tech-lab.js"></script>
+<script src="assets/js/interface.js"></script>
+<script src="assets/js/interface-motion.js"></script>
+<script src="assets/js/playground.js"></script>
 </body>
 
 </html>
