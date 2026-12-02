@@ -1,4 +1,5 @@
-// smooth scroll for anchor links
+// Shared anchor navigation, keyboard focus mode, and back-to-top behavior.
+// Journey links expand hidden chapters before scrolling to their targets.
 
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -36,19 +37,6 @@ function throttle(func, limit) {
     };
 }
 
-// Debounce function for resize events
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
-}
-
 // accessibility improvements
 
 // Add focus visible class for keyboard navigation
@@ -61,20 +49,6 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('mousedown', () => {
     document.body.classList.remove('keyboard-navigation');
 });
-
-// games modal
-
-function openGamesModal() {
-    const modal = document.getElementById('gamesModal');
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-}
-
-function closeGamesModal() {
-    const modal = document.getElementById('gamesModal');
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-}
 
 // back to top button
 
@@ -93,7 +67,7 @@ window.addEventListener('scroll', throttle(() => {
 backToTopButton.addEventListener('click', () => {
     window.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
     });
 });
 

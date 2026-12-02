@@ -1,15 +1,25 @@
-// Small, self-contained portfolio demonstrations. All chart data is illustrative.
+// Hero chart, project category filters, and reaction challenge.
+// All chart data is illustrative; the larger data/puzzle lab lives in playground.js.
 document.addEventListener('DOMContentLoaded', () => {
     const series = { sessions: [18, 29, 24, 42, 34, 57, 49, 68, 59, 82, 73, 94], retention: [62, 68, 65, 73, 70, 78, 74, 81, 79, 86, 84, 91] };
     const chart = document.getElementById('signalBars');
+    const bars = series.sessions.map((_, index) => {
+        const bar = document.createElement('div');
+        bar.className = 'signal-bar';
+        bar.style.setProperty('--bar-index', index);
+        const valueLabel = document.createElement('span');
+        const periodLabel = document.createElement('small');
+        periodLabel.textContent = String(index + 1).padStart(2, '0');
+        bar.append(valueLabel, periodLabel);
+        return bar;
+    });
+    chart.replaceChildren(...bars);
     function render(metric) {
-        chart.replaceChildren(...series[metric].map((value, index) => {
-            const bar = document.createElement('div');
-            bar.className = 'signal-bar';
-            bar.style.setProperty('--value', value + '%');
-            bar.innerHTML = `<span>${value}${metric === 'retention' ? '%' : 'k'}</span><small>${String(index + 1).padStart(2, '0')}</small>`;
-            return bar;
-        }));
+        series[metric].forEach((value, index) => {
+            // Reuse bars so their existing heights can transition to the next metric.
+            bars[index].style.setProperty('--value', value + '%');
+            bars[index].querySelector('span').textContent = `${value}${metric === 'retention' ? '%' : 'k'}`;
+        });
         document.getElementById('signalSummary').textContent = metric === 'sessions' ? 'Sessions grow from 18k to 94k across 12 sample periods.' : 'Retention grows from 62% to 91% across 12 sample periods.';
     }
     document.querySelectorAll('[data-metric]').forEach(button => button.addEventListener('click', () => {

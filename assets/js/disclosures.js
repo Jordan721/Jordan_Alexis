@@ -34,7 +34,9 @@ function updateDisclosureLabels() {
             const total = [...card.querySelectorAll('.skill-sticker')].filter(item => !item.hidden).length;
             label = details.open ? 'Show fewer skills' : `Show all ${total} skills`;
         } else if (details.classList.contains('project-case-study')) {
-            label += details.open ? ' about this workflow' : ' about the data workflow';
+            label = details.open ? 'Read less' : 'Read more';
+            const projectName = details.closest('.project-card')?.querySelector('h3')?.textContent;
+            if (projectName) summary.setAttribute('aria-label', `${label} about ${projectName}`);
         } else {
             label += ' about this role';
         }

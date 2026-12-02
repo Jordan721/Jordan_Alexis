@@ -1,9 +1,14 @@
+// Start-screen routing, searchable section navigation, and scroll progress.
+// The launch screen is a native dialog; portfolio detail windows use modals.js.
 document.addEventListener('DOMContentLoaded', () => {
     const launch = document.getElementById('launchScreen');
     const menu = document.getElementById('commandMenu');
     const search = document.getElementById('commandSearch');
     const links = [...document.querySelectorAll('#commandResults a')];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let entering = false;
+    let exitAnimation = null;
+    const motionAllowed = () => !reduced.matches && !document.documentElement.classList.contains('motion-paused');
     const focusSection = id => {
         const target = document.getElementById(id);
         if (!target) return;
@@ -16,16 +21,55 @@ document.addEventListener('DOMContentLoaded', () => {
         launch.showModal();
         document.body.classList.add('interface-modal-open');
     }
-    launch.addEventListener('close', () => document.body.classList.remove('interface-modal-open'));
+    launch.addEventListener('close', () => {
+        document.body.classList.remove('interface-modal-open');
+        exitAnimation?.cancel();
+        launch.removeAttribute('aria-busy');
+    });
+    async function enterPortfolio(id = 'home', category, animate = true) {
+        if (entering) return;
+        entering = true;
+        launch.setAttribute('aria-busy', 'true');
+        try {
+            if (animate && motionAllowed() && typeof launch.animate === 'function') {
+                exitAnimation = launch.animate([
+                    { opacity:1, transform:'translateY(0) scale(1)' },
+                    { opacity:0, transform:'translateY(-24px) scale(1.025)' }
+                ], { duration:420, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards' });
+                await exitAnimation.finished;
+            }
+            if (!launch.open) return;
+            if (category) document.querySelector(`[data-filter="${category}"]`).click();
+            launch.close();
+            const target = document.getElementById(id);
+            if (!target) return;
+            target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll:true });
+            target.scrollIntoView({ behavior:'instant', block:'start' });
+            if (animate && motionAllowed() && typeof target.animate === 'function') {
+                const arrival = target.animate([
+                    { opacity:.25, transform:'translateY(18px)' },
+                    { opacity:1, transform:'translateY(0)' }
+                ], { duration:520, easing:'cubic-bezier(.2,.8,.2,1)' });
+                arrival.finished.catch(() => {});
+            }
+        } catch (_) {
+            // Escape or another navigation action may cancel the departure.
+        } finally {
+            exitAnimation?.cancel();
+            exitAnimation = null;
+            launch.removeAttribute('aria-busy');
+            entering = false;
+        }
+    }
     document.querySelectorAll('[data-launch]').forEach(button => button.addEventListener('click', event => {
         event.preventDefault();
-        launch.close();
-        if (button.dataset.category) document.querySelector(`[data-filter="${button.dataset.category}"]`).click();
-        focusSection(button.dataset.launch);
+        enterPortfolio(button.dataset.launch, button.dataset.category, !button.classList.contains('launch-skip'));
     }));
     launch.addEventListener('keydown', event => {
         if (event.key === 'Enter' && event.target === launch) {
-            launch.close(); focusSection('home');
+            event.preventDefault();
+            enterPortfolio('home');
         }
     });
     document.getElementById('replayLaunch').addEventListener('click', openLaunch);

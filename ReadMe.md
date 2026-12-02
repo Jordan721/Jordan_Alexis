@@ -55,8 +55,7 @@ Jordan_Alexis/
 │   │   ├── credentials.css     # Credential gallery and PDF detail viewer
 │   │   ├── journey.css         # Experience and About cards
 │   │   ├── disclosures.css     # Shared expansion controls
-│   │   ├── technology.css      # Technology layout and analytics/reaction UI
-│   │   ├── interface.css       # Current design, start screen, navigation
+│   │   ├── interface.css       # Layout, current theme, start screen, navigation
 │   │   ├── dialogs.css         # Resume, credential, and course window styling
 │   │   ├── interface-motion.css # Scrollbars and interface animations
 │   │   └── playground.css      # Data playground and debugging layouts
@@ -167,4 +166,4 @@ Certificate folder system with carousel, responsive year filtering, folder hover
 - [GitHub](https://github.com/Jordan721)
 - [Linktree](https://linktr.ee/Jordan_Alexis_)
 
-Last updated: December 1, 2026
+Last updated: December 2, 2026

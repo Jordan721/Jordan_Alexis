@@ -1,0 +1,98 @@
+/* One coordinated theme per discipline, shared by all of its skill pills. */
+#arsenal .toolkit-card { --pill-hue:150; --pill-accent:hsl(var(--pill-hue) 50% 32%); border-top:3px solid var(--pill-accent); }
+#arsenal .toolkit-card[data-discipline="discipline-0"] { --pill-hue:35; }
+#arsenal .toolkit-card[data-discipline="discipline-1"] { --pill-hue:265; }
+#arsenal .toolkit-card[data-discipline="discipline-2"] { --pill-hue:155; }
+#arsenal .toolkit-card[data-discipline="discipline-3"] { --pill-hue:205; }
+#arsenal .toolkit-card[data-discipline="discipline-4"] { --pill-hue:330; }
+#arsenal .toolkit-card[data-discipline="discipline-5"] { --pill-hue:75; }
+[data-theme="dark"] #arsenal .toolkit-card { --pill-accent:hsl(var(--pill-hue) 65% 76%); }
+#arsenal .toolkit-card .toolkit-symbol { color:var(--pill-accent); }
+#arsenal .toolkit-card .skill-sticker {
+    color:hsl(var(--pill-hue) 45% 18%);
+    background:hsl(var(--pill-hue) 65% 89%);
+    border-color:hsl(var(--pill-hue) 30% 58%);
+    font-weight:500;
+}
+[data-theme="dark"] #arsenal .toolkit-card .skill-sticker {
+    color:hsl(var(--pill-hue) 70% 85%);
+    background:hsl(var(--pill-hue) 32% 16%);
+    border-color:hsl(var(--pill-hue) 35% 42%);
+}
+#arsenal .toolkit-card .skill-sticker:hover,
+#arsenal .toolkit-card .skill-sticker:focus-visible {
+    border-color:currentColor;
+    box-shadow:0 3px 10px #0002;
+}
+#arsenal .toolkit-card .skill-sticker[aria-pressed="true"],
+[data-theme="dark"] #arsenal .toolkit-card .skill-sticker[aria-pressed="true"] {
+    color:hsl(var(--pill-hue) 45% 14%);
+    background:hsl(var(--pill-hue) 65% 78%);
+    border-color:currentColor;
+    box-shadow:inset 0 0 0 1px currentColor;
+}
+#arsenal .toolkit-card .skill-sticker::after { opacity:1; }
+
+/* Each discipline keeps one color family, with its own tactile design. */
+#arsenal .toolkit-card .skill-pills { gap:10px; padding-block:3px; }
+#arsenal .toolkit-card .skill-sticker {
+    min-height:40px;
+    padding:9px 13px;
+    font-size:14px;
+    line-height:1.5;
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+/* Business: perforated tickets with a strong binding edge. */
+#arsenal [data-discipline="discipline-0"] .skill-sticker {
+    border-style:dashed;
+    border-left:4px solid var(--pill-accent);
+    border-radius:3px 10px 10px 3px;
+    padding-left:12px;
+}
+/* Analytics: segmented data chips with circuit-like stripes. */
+#arsenal [data-discipline="discipline-1"] .skill-sticker {
+    border-radius:2px;
+    border-block-width:2px;
+    padding-left:21px;
+    background-image:linear-gradient(to right,transparent 5px,currentColor 5px,currentColor 6px,transparent 6px,transparent 9px,currentColor 9px,currentColor 10px,transparent 10px);
+    background-repeat:no-repeat;
+    background-size:13px 12px;
+    background-position:3px center;
+}
+/* Development: physical keyboard keys. */
+#arsenal [data-discipline="discipline-2"] .skill-sticker {
+    border-radius:7px;
+    border-bottom-width:4px;
+    font-family:var(--font-code);
+    box-shadow:inset 0 1px 0 #ffffff25;
+}
+/* Systems: hardware plates with opposing rounded corners. */
+#arsenal [data-discipline="discipline-3"] .skill-sticker {
+    border-radius:12px 2px 12px 2px;
+    border-inline-width:3px;
+    padding-inline:14px;
+}
+/* Platforms: offset sticker labels with a folded corner. */
+#arsenal [data-discipline="discipline-4"] .skill-sticker {
+    border-radius:3px 13px 3px 3px;
+    box-shadow:3px 3px 0 var(--pill-accent);
+    margin:0 3px 3px 0;
+}
+/* Collaboration: linked, double-ring capsules. */
+#arsenal [data-discipline="discipline-5"] .skill-sticker {
+    border:3px double var(--pill-accent);
+    border-radius:28px;
+    padding:7px 15px;
+}
+#arsenal .toolkit-card .skill-sticker:hover { transform:translateY(-2px); }
+#arsenal .toolkit-card .skill-sticker:active { transform:translateY(1px); }
+#arsenal .toolkit-card .skill-sticker:focus-visible { outline:3px solid var(--pill-accent); outline-offset:4px; }
+#arsenal [data-discipline="discipline-2"] .skill-sticker:active { border-bottom-width:2px; padding-bottom:11px; }
+#arsenal [data-discipline="discipline-4"] .skill-sticker:hover { box-shadow:4px 4px 0 var(--pill-accent); }
+@media(prefers-reduced-motion:reduce) {
+    #arsenal .toolkit-card .skill-sticker { transition:none; }
+    #arsenal .toolkit-card .skill-sticker:hover,#arsenal .toolkit-card .skill-sticker:active { transform:none; }
+}
+@media(forced-colors:active) {
+    #arsenal .toolkit-card .skill-sticker { forced-color-adjust:auto; }
+}

@@ -1,4 +1,5 @@
-// Presentation enhancements are optional: core navigation and skill lists work without them.
+// Header motion and toolkit search, filters, disclosures, and the five-skill workbench.
+// Data stays in HTML so skill content remains available without enhancement.
 document.addEventListener('DOMContentLoaded', () => {
     initNavigationMotion();
     initSkillPlayground();
