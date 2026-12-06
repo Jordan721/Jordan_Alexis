@@ -1,0 +1,24 @@
+/* Only loaded by the static current-version iframe. */
+html {
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+
+body {
+    overflow: visible !important;
+}
+
+/* The snapshot has no scripts to operate menus or fixed floating controls. */
+.interface-dock,
+.launch-screen,
+.command-menu,
+.back-to-top {
+    display: none !important;
+}
+
+*,
+*::before,
+*::after {
+    animation: none !important;
+    transition: none !important;
+}

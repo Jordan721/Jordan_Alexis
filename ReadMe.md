@@ -21,6 +21,19 @@ A personal portfolio focused on software development, data analytics, and gaming
 
 ## Interactive Lab
 
+### Behind the build studio
+
+The Lab navigation now opens a six-panel studio before the original interactive lab. Panels support arrow keys, Home/End, and standard Tab navigation.
+
+- **Break it:** inject invalid sample records, simulate an unavailable API, or a blank submission; inspect accepted records and recovery explanations. No real API is disconnected.
+- **Play the story:** a three-chapter PipelineTrack design exercise with feedback, retries, replay, and a link to the actual project.
+- **Time machine:** a visible timeline selects ten real archived versions (including 4.1). Scroll, swipe, or use the keyboard inside either side; a reveal slider compares the archive with a full-page static snapshot of the current portfolio. Each side scrolls independently. Scripts and nested frames are removed from the current snapshot. The selected archive preloads as the studio approaches the viewport and is retained across tab switches. Loading feedback explains slow external resources; historical resources may be unavailable.
+- **Data detective:** filter six fictional campaign records, inspect calculation hints, submit a conclusion, and reset the case.
+- **Follow a request:** inspect the input, validation, transformation, and rendering stages of the local demonstration.
+- **Experiments drawer:** expandable, evidence-based comparisons of archive navigation and demo design tradeoffs, without invented project history.
+
+Styles and behavior live in `assets/css/build-studio.css` and `assets/js/build-studio.js`. Run `node --test docs/build-studio.test.cjs` for data-cleaning and reference checks.
+
 - **Data playground:** switch between fictional weekday and weekend gaming datasets, filter by genre, compare player counts or average session lengths, and inspect the underlying records. Summary cards show total players and a player-weighted average session length. Reset restores the initial view. All data and insights are illustrative.
 - **Debugging challenge:** three JavaScript puzzles covering string coercion, array boundaries, and missing return values. Visitors can check answers, retry, or reveal explanations. A puzzle counts as solved once; revealed answers do not earn a point. Scores last for the current page session.
 - **Reaction challenge:** start a round, wait for the target to change color, and click, tap, or use Enter/Space. Early inputs receive feedback, results show milliseconds and a session best, and switching away cancels the active round.

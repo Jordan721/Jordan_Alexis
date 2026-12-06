@@ -72,7 +72,8 @@
         </div><label class="sr-only" for="commandSearch">Find a section</label><input type="search" id="commandSearch"
             placeholder="Find work, skills, experience…" autocomplete="off">
         <div id="commandResults"><a href="#home">Home <span>Overview</span></a><a href="#projects">Projects
-                <span>Explore the builds</span></a><a href="#arcade">Play lab <span>Reaction challenge</span></a><a
+                <span>Explore the builds</span></a><a href="#build-studio">Behind the build <span>Time machine, missions
+                    & experiments</span></a><a href="#arcade">Play lab <span>Reaction challenge</span></a><a
                 href="#playground">Interactive lab <span>Data playground & debugging puzzles</span></a><a
                 href="#about">About <span>Meet Jordan</span></a><a href="#experience">Experience <span>The
                     journey</span></a><a href="#arsenal">Toolkit <span>Skills & technologies</span></a><a
@@ -92,8 +93,8 @@
             <a href="#projects" data-section="projects">Work</a><a href="#about" data-section="about">About</a><a
                 href="#experience" data-section="experience">Experience</a><a href="#arsenal"
                 data-section="arsenal">Toolkit</a><a href="#education" data-section="education">Education</a><a
-                href="#github-activity" data-section="github-activity">Activity</a><a href="#playground"
-                data-section="playground">Lab</a><a href="#contact" data-section="contact">Contact</a>
+                href="#github-activity" data-section="github-activity">Activity</a><a href="#build-studio"
+                data-section="build-studio">Lab</a><a href="#contact" data-section="contact">Contact</a>
         </nav>
         <div class="header-actions"><button id="themeButton" class="theme-button" type="button"
                 aria-label="Switch to dark theme"><i class="fas fa-moon" aria-hidden="true"></i></button><button
@@ -153,8 +154,8 @@
                 <div class="panel-footer"><span>SAMPLE DATA / 12 PERIODS</span><span>EXPLORE THE SIGNAL</span></div>
             </div>
         </div>
-        <div class="tech-bottom"><span>SOFTWARE DEVELOPMENT & DATA ANALYTICS</span><a href="#playground">Try the
-                interactive lab</a><span>KEEP EXPLORING ↓</span></div>
+        <div class="tech-bottom"><span>SOFTWARE DEVELOPMENT & DATA ANALYTICS</span><a href="#build-studio">Go behind
+                the build</a><span>KEEP EXPLORING ↓</span></div>
     </section>
     <div class="discipline-banner" aria-label="Areas of focus"><span>FULL-STACK DEVELOPMENT</span><b
             aria-hidden="true">✳</b><span>DATA ANALYTICS</span><b aria-hidden="true">✳</b><span>INTERACTIVE
@@ -1715,6 +1716,287 @@
             </div>
         </section>
 
+        <section id="build-studio" class="section build-studio" aria-labelledby="studioTitle">
+            <div class="section-header"><span class="section-number">BEHIND THE BUILD / SIX WAYS IN</span>
+                <h2 id="studioTitle" class="section-title">Pull it apart. <em>See it work.</em></h2>
+                <p class="section-intro">Explore the decisions behind the interface. Break a demo, solve a case, or
+                    travel back to where this portfolio started.</p>
+            </div>
+            <div class="studio-shell">
+                <div class="studio-topline"><span>JA / OPEN STUDIO</span><span>HANDS ON · NO ACCOUNT REQUIRED</span>
+                </div>
+                <nav class="history-timeline" aria-label="Portfolio version timeline">
+                    <span class="studio-eyebrow">PORTFOLIO EVOLUTION</span>
+                    <ol>
+                        <li><a href="Ver_1/index.html" data-history-version="1" aria-current="true">V1<span>Central Site</span></a></li>
+                        <li><a href="Ver_2/index.html" data-history-version="2">V2<span>Archive</span></a></li>
+                        <li><a href="Ver_3/index.html" data-history-version="3">V3<span>Archive</span></a></li>
+                        <li><a href="Ver_4/index.html" data-history-version="4">V4<span>Archive</span></a></li>
+                        <li><a href="Ver_4_1/index.html" data-history-version="4_1">V4.1<span>Archive</span></a></li>
+                        <li><a href="Ver_5/index.html" data-history-version="5">V5<span>Archive</span></a></li>
+                        <li><a href="Ver_6/index.html" data-history-version="6">V6<span>Archive</span></a></li>
+                        <li><a href="Ver_7/index.html" data-history-version="7">V7<span>Archive</span></a></li>
+                        <li><a href="Ver_8/index.html" data-history-version="8">V8<span>Archive</span></a></li>
+                        <li><a href="Ver_9/index.html" data-history-version="9">V9<span>Archive</span></a></li>
+                    </ol>
+                    <p>Select a version to preview it below. Use “Open selected archive” to explore the full page.</p>
+                </nav>
+                <div class="studio-tabs" role="tablist" aria-label="Behind the build experiments">
+                    <button id="studio-tab-break" type="button" role="tab" aria-selected="true"
+                        aria-controls="studio-break" data-studio="break">01 / Break it</button>
+                    <button id="studio-tab-mission" type="button" role="tab" aria-selected="false" tabindex="-1"
+                        aria-controls="studio-mission" data-studio="mission">02 / Play the story</button>
+                    <button id="studio-tab-history" type="button" role="tab" aria-selected="false" tabindex="-1"
+                        aria-controls="studio-history" data-studio="history">03 / Time machine</button>
+                    <button id="studio-tab-case" type="button" role="tab" aria-selected="false" tabindex="-1"
+                        aria-controls="studio-case" data-studio="case">04 / Data detective</button>
+                    <button id="studio-tab-map" type="button" role="tab" aria-selected="false" tabindex="-1"
+                        aria-controls="studio-map" data-studio="map">05 / Follow a request</button>
+                    <button id="studio-tab-drawer" type="button" role="tab" aria-selected="false" tabindex="-1"
+                        aria-controls="studio-drawer" data-studio="drawer">06 / Experiments drawer</button>
+                </div>
+                <div id="studio-break" class="studio-panel" role="tabpanel" aria-labelledby="studio-tab-break"
+                    tabindex="0">
+                    <p class="studio-eyebrow">CONTROLLED CHAOS / LOCAL SIMULATION</p>
+                    <h3>Go ahead. Break the happy path.</h3>
+                    <div class="studio-split">
+                        <div>
+                            <p>A useful interface explains what happens when things go wrong. Inject a fault into this
+                                tiny score pipeline and inspect what survives.</p>
+                            <div class="studio-actions" aria-label="Inject a simulated fault"><button type="button"
+                                    data-fault="dirty" aria-pressed="false">Inject messy data</button><button
+                                    type="button" data-fault="offline" aria-pressed="false">Disconnect sample
+                                    API</button><button type="button" data-fault="empty" aria-pressed="false">Submit
+                                    blank name</button><button type="button" data-fault="reset"
+                                    aria-pressed="true">Reset demo</button></div>
+                            <p id="faultStatus" class="studio-feedback" role="status">Healthy state → 3 sample records
+                                ready. Choose a fault to inspect the recovery.</p>
+                        </div>
+                        <div class="studio-output">
+                            <p class="studio-eyebrow">ACCEPTED RECORDS</p>
+                            <pre id="faultOutput">[{ "name": "Ari", "score": 42 },
+ { "name": "Jo", "score": 58 },
+ { "name": "Sam", "score": 76 }]</pre>
+                        </div>
+                    </div>
+                </div>
+                <div id="studio-mission" class="studio-panel" role="tabpanel" aria-labelledby="studio-tab-mission"
+                    tabindex="0" hidden>
+                    <p class="studio-eyebrow">PIPELINETRACK / A DESIGN EXERCISE</p>
+                    <h3>A project story you can play.</h3>
+                    <p>Three decisions, one goal: make a job search easier to organize. This guided scenario explores
+                        the problem behind the real project.</p>
+                    <div class="studio-output">
+                        <p id="missionStep" class="studio-eyebrow"></p>
+                        <h4 id="missionPrompt" tabindex="-1"></h4>
+                        <div id="missionChoices" class="studio-choices"></div>
+                        <p id="missionFeedback" role="status"></p><button id="missionNext" type="button" hidden>Next
+                            chapter →</button>
+                    </div>
+                    <p><a href="https://jordan721.github.io/Development-Showcase/Personal_Projects/PipelineTrack/index.html"
+                            target="_blank" rel="noopener noreferrer">Explore the real PipelineTrack ↗</a></p>
+                </div>
+                <div id="studio-history" class="studio-panel" role="tabpanel" aria-labelledby="studio-tab-history"
+                    tabindex="0" hidden>
+                    <p class="studio-eyebrow">THE PORTFOLIO TIME MACHINE</p>
+                    <h3>Every version left a trace.</h3>
+                    <p>Slide between a real archived page and a full-page, static preview of today’s portfolio. Scroll inside either side to explore it. Older pages retain
+                        their original styling; some historical assets may no longer load.</p>
+                    <div class="history-controls"><label for="historyVersion">Choose an archive<select
+                                id="historyVersion">
+                                <option value="1">Version 1 — Central Site</option>
+                                <option value="2">Version 2</option>
+                                <option value="3">Version 3</option>
+                                <option value="4">Version 4</option>
+                                <option value="4_1">Version 4.1</option>
+                                <option value="5">Version 5</option>
+                                <option value="6">Version 6</option>
+                                <option value="7">Version 7</option>
+                                <option value="8">Version 8</option>
+                                <option value="9">Version 9</option>
+                            </select></label><label for="historyReveal">Reveal current design <output
+                                id="historyAmount">0% current design — full archive</output><input id="historyReveal" type="range"
+                                min="0" max="100" value="0"></label></div>
+                    <div id="historyStage" class="history-stage"><iframe id="archiveFrame"
+                            title="Archived portfolio preview" sandbox="" loading="eager"></iframe><iframe
+                            id="todayFrame" class="history-current" title="Current portfolio full-page preview" sandbox=""
+                            loading="eager"></iframe><span class="history-divider"
+                            aria-hidden="true"></span></div>
+                    <div class="history-labels"><span>CURRENT / LEFT</span><span id="archiveLabel">ARCHIVE / V1</span>
+                    </div>
+                    <div class="studio-split">
+                        <div>
+                            <h4>Then: a directory of work</h4>
+                            <p>The first archive opens with course links and a “Central Site” title. It makes an honest
+                                starting point for the journey.</p>
+                        </div>
+                        <div>
+                            <h4>Now: an invitation to explore</h4>
+                            <p>Today’s opening brings development, data, and play together, with clear project paths and
+                                hands-on demonstrations.</p>
+                        </div>
+                    </div><a id="archiveOpen" href="Ver_1/index.html" target="_blank" rel="noopener noreferrer">Open
+                        selected archive ↗</a>
+                </div>
+                <div id="studio-case" class="studio-panel" role="tabpanel" aria-labelledby="studio-tab-case"
+                    tabindex="0" hidden>
+                    <p class="studio-eyebrow">CASE 001 / THE IDENTICAL TOTALS</p>
+                    <h3>Same sign-ups. Different story.</h3>
+                    <p>Two fictional campaigns each produced 120 sign-ups. Which campaign converted a larger share of
+                        its visits? Inspect the evidence before making your call.</p>
+                    <label for="detectiveFilter">Inspect campaign</label> <select id="detectiveFilter">
+                        <option value="all">All campaigns</option>
+                        <option value="A">Campaign A</option>
+                        <option value="B">Campaign B</option>
+                    </select>
+                    <div class="studio-table-wrap">
+                        <table class="studio-table">
+                            <caption>Fictional campaign records · sign-ups are a subset of visits</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Campaign</th>
+                                    <th scope="col">Day</th>
+                                    <th scope="col">Visits</th>
+                                    <th scope="col">Sign-ups</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-campaign="A">
+                                    <th scope="row">A</th>
+                                    <td>Monday</td>
+                                    <td>200</td>
+                                    <td>24</td>
+                                </tr>
+                                <tr data-campaign="A">
+                                    <th scope="row">A</th>
+                                    <td>Tuesday</td>
+                                    <td>300</td>
+                                    <td>36</td>
+                                </tr>
+                                <tr data-campaign="A">
+                                    <th scope="row">A</th>
+                                    <td>Wednesday</td>
+                                    <td>500</td>
+                                    <td>60</td>
+                                </tr>
+                                <tr data-campaign="B">
+                                    <th scope="row">B</th>
+                                    <td>Monday</td>
+                                    <td>400</td>
+                                    <td>24</td>
+                                </tr>
+                                <tr data-campaign="B">
+                                    <th scope="row">B</th>
+                                    <td>Tuesday</td>
+                                    <td>600</td>
+                                    <td>36</td>
+                                </tr>
+                                <tr data-campaign="B">
+                                    <th scope="row">B</th>
+                                    <td>Wednesday</td>
+                                    <td>1,000</td>
+                                    <td>60</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <details>
+                        <summary>Need a calculation hint?</summary>
+                        <p id="detectiveEvidence" role="status">All six fictional records: A = 120 / 1,000 visits (12%);
+                            B = 120 / 2,000 (6%). Equal sign-ups hide different conversion rates.</p>
+                    </details>
+                    <form id="detectiveForm">
+                        <fieldset class="detective-options">
+                            <legend>Your conclusion</legend><label><input type="radio" name="conclusion" value="A"
+                                    required> Campaign A converts a larger share</label><label><input type="radio"
+                                    name="conclusion" value="B"> Campaign B converts a larger share</label><label><input
+                                    type="radio" name="conclusion" value="same"> Their conversion rates are
+                                equal</label>
+                        </fieldset>
+                        <div class="studio-actions"><button type="submit">Submit conclusion</button><button
+                                type="button" id="detectiveReset">Reset case</button></div>
+                    </form>
+                    <p id="detectiveAnswer" class="studio-feedback" role="status"></p>
+                </div>
+                <div id="studio-map" class="studio-panel" role="tabpanel" aria-labelledby="studio-tab-map" tabindex="0"
+                    hidden>
+                    <p class="studio-eyebrow">ARCHITECTURE / THIS LOCAL DEMONSTRATION</p>
+                    <h3>Follow an interaction through the system.</h3>
+                    <p>Inspect each stage of the “Break it” demo. This map describes the portfolio’s local sample
+                        pipeline, rather than assuming how a separate project’s backend works.</p>
+                    <div class="studio-flow" role="group" aria-label="Pipeline stages"><button type="button"
+                            data-flow-node="0" aria-pressed="true">01 → Input</button><button type="button"
+                            data-flow-node="1" aria-pressed="false">02 → Validate</button><button type="button"
+                            data-flow-node="2" aria-pressed="false">03 → Transform</button><button type="button"
+                            data-flow-node="3" aria-pressed="false">04 → Render</button></div>
+                    <div class="studio-output" aria-live="polite"><span id="flowProgress" class="studio-eyebrow"></span>
+                        <h4 id="flowTitle"></h4>
+                        <p id="flowDescription"></p>
+                    </div>
+                    <div class="studio-actions"><button id="flowNext" type="button">Follow to next stage →</button>
+                    </div>
+                </div>
+                <div id="studio-drawer" class="studio-panel" role="tabpanel" aria-labelledby="studio-tab-drawer"
+                    tabindex="0" hidden>
+                    <p class="studio-eyebrow">THE EXPERIMENTS DRAWER / OBSERVABLE CHANGES</p>
+                    <h3>The decisions are part of the work.</h3>
+                    <p>A look at concrete design tradeoffs visible in the archives and the demos. These are comparisons
+                        you can inspect, rather than invented project postmortems.</p>
+                    <details class="studio-drawer">
+                        <summary>01 / From link directory to guided exploration</summary>
+                        <div class="studio-split">
+                            <div>
+                                <h4>Earlier approach</h4>
+                                <p>Version 1 starts with course and portfolio links. Visitors choose their own route
+                                    from a directory.</p><a href="Ver_1/index.html" target="_blank"
+                                    rel="noopener noreferrer">Inspect Version 1 ↗</a>
+                            </div>
+                            <div>
+                                <h4>Current approach</h4>
+                                <p>The start screen offers builds, data, and play. Project filters then narrow the work
+                                    by interest. More guidance introduces an extra choice, so a skip control keeps
+                                    access direct.</p>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="studio-drawer">
+                        <summary>02 / A total can hide the useful question</summary>
+                        <div class="studio-split">
+                            <div>
+                                <h4>First impression</h4>
+                                <p>The detective case has 120 sign-ups for each campaign. Comparing those totals alone
+                                    suggests a tie.</p>
+                            </div>
+                            <div>
+                                <h4>Better question</h4>
+                                <p>Compare sign-ups per visit: 12% versus 6%. Keep the underlying records available so
+                                    the conclusion can be checked.</p>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="studio-drawer">
+                        <summary>03 / A clean result needs an explanation</summary>
+                        <div class="studio-split">
+                            <div>
+                                <h4>The tempting shortcut</h4>
+                                <p>Silently discard bad rows and show a tidy result. The output looks fine, but the
+                                    visitor cannot tell what disappeared.</p>
+                            </div>
+                            <div>
+                                <h4>The demonstration here</h4>
+                                <p>The fault simulator reports accepted records and rejection reasons together. A
+                                    fallback is explicitly labeled so sample data cannot be mistaken for a live
+                                    response.</p>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            <noscript>
+                <p>These studio experiments need JavaScript. You can still <a href="Ver_1/index.html">explore the first
+                        archive</a> and browse the projects above.</p>
+            </noscript>
+        </section>
         <section id="playground" class="section" aria-labelledby="playgroundTitle">
             <div class="section-header"><span class="section-number">THE INTERACTIVE LAB</span>
                 <h2 class="section-title" id="playgroundTitle">Less watching.<br><em>More experimenting.</em></h2>
@@ -2775,6 +3057,7 @@
     <script src="assets/js/interface.js"></script>
     <script src="assets/js/interface-motion.js"></script>
     <script src="assets/js/playground.js"></script>
+    <script src="assets/js/build-studio.js"></script>
 </body>
 
 </html>
