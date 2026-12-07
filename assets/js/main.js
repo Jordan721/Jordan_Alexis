@@ -63,7 +63,7 @@ function initScrollNavigation() {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                setActiveSection(entry.target.getAttribute('id'));
+                setActiveSection(entry.target.dataset.navSection || entry.target.id);
             }
         });
     }, observerOptions);
